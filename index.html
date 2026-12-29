@@ -3,12 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>اطلب على السريع | خضار وسوبر ماركت أونلاين</title>
+  <title>Quick Shop | خضار وسوبر ماركت أونلاين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('otlob_theme_preference');
+      const darkTheme = savedTheme === 'dark' || (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('theme-dark', darkTheme);
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {
+      document.documentElement.classList.toggle('theme-dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+  </script>
   
   
   
@@ -168,13 +178,20 @@
     i[data-lucide] { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; font-style: normal; }
     i[data-lucide="shopping-basket"]:empty::before { content: "🛒"; }
     i[data-lucide="home"]:empty::before { content: "⌂"; }
+    i[data-lucide="house"]:empty::before { content: "⌂"; }
+    i[data-lucide="monitor"]:empty::before { content: "▣"; }
+    i[data-lucide="sun"]:empty::before { content: "☼"; }
+    i[data-lucide="moon"]:empty::before { content: "☾"; }
     i[data-lucide="zap"]:empty::before { content: "⚡"; }
     i[data-lucide="leaf"]:empty::before { content: "🥬"; }
     i[data-lucide="shopping-cart"]:empty::before { content: "🛒"; }
-    i[data-lucide="bot"]:empty::before, i[data-lucide="message-circle"]:empty::before { content: "💬"; }
+    i[data-lucide="bot"]:empty::before { content: "🤖"; }
+    i[data-lucide="message-circle"]:empty::before { content: "💬"; }
     i[data-lucide="camera"]:empty::before { content: "📷"; }
     i[data-lucide="sparkles"]:empty::before { content: "✨"; }
     i[data-lucide="arrow-left"]:empty::before, i[data-lucide="chevron-left"]:empty::before { content: "←"; }
+    i[data-lucide="chevron-up"]:empty::before { content: "⌃"; }
+    i[data-lucide="chevron-down"]:empty::before { content: "⌄"; }
     i[data-lucide="plus"]:empty::before { content: "+"; }
     .brand-zap { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 14px; color: white; font-size: 1.3rem; background: #14786d; }
     .hidden { display: none !important; }
@@ -207,7 +224,7 @@
     #playBanner > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     #playBanner p { margin: 0; }
     nav[aria-label="شريط التنقل السفلي"] { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; display: flex; justify-content: space-around; align-items: center; min-height: 64px; background: #fff; border-top: 1px solid #e2eae6; padding: 6px 4px max(6px, env(safe-area-inset-bottom)); }
-    nav[aria-label="شريط التنقل السفلي"] > div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; width: 100%; height: 64px; }
+    nav[aria-label="شريط التنقل السفلي"] > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; width: 100%; height: 64px; }
     nav[aria-label="شريط التنقل السفلي"] button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: transparent; color: #53645f; font-size: 11px; line-height: 1.25; font-weight: 700; }
     @media (max-width: 720px) {
       #playBanner { display: none !important; }
@@ -236,6 +253,117 @@
       #fastBundlesGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       #homePopularGrid, #fastEssentialsGrid, #vegGrid, #superGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
+
+    /* Theme follows the phone unless the shopper chooses another mode. */
+    html.theme-dark { color-scheme: dark; --ink: #f1f2f2; --muted: #a9adae; --paper: #090a0b; --green: #d9dcdc; --lime: #f4f5f5; }
+    html[data-theme="light"] { color-scheme: light; --ink: #122522; --muted: #61736f; --paper: #f4f7f5; --green: #14786d; --lime: #c9f36a; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) { color-scheme: dark; --ink: #f1f2f2; --muted: #a9adae; --paper: #090a0b; --green: #d9dcdc; --lime: #f4f5f5; }
+    }
+    html, body { background-color: var(--paper); color: var(--ink); }
+    .theme-toggle { width: 40px; height: 40px; flex: 0 0 40px; display: inline-grid; place-items: center; border: 1px solid #d9e2de; border-radius: 13px; background: #f0f5f2; color: #21453d; }
+    .app-brand-title { white-space: nowrap; }
+    .quick-top-btn { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid #d7e4de; border-radius: 12px; padding: 0 9px; background: #edf4ef; color: #1d4e42; font-size: 12px; font-weight: 900; white-space: nowrap; }
+    header .quick-top-btn { padding: 0 9px; }
+    .brand-cart-mark { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 14px; color: #fff; background: #14786d; }
+    .brand-cart-mark svg { width: 34px; height: 30px; overflow: visible; }
+    .theme-toggle:focus-visible, .qty-step-btn:focus-visible { outline: 3px solid #4cc9a6; outline-offset: 2px; }
+    .ai-assistant-header { background: linear-gradient(115deg, #263e79 0%, #145e64 52%, #0d8069 100%) !important; }
+    .ai-bot-badge { background: #d7fff1 !important; color: #075c4d !important; box-shadow: 0 0 0 4px rgba(111, 255, 209, .16), 0 0 22px rgba(87, 255, 203, .5) !important; }
+    .ai-bot-badge i { filter: drop-shadow(0 0 5px rgba(16, 185, 129, .5)); }
+    .ai-glow { background: linear-gradient(120deg, #0b7567, #1667a0) !important; color: #fff !important; box-shadow: 0 0 0 3px rgba(57, 215, 177, .16), 0 8px 24px rgba(19, 121, 111, .38) !important; animation: aiGlow 2.8s ease-in-out infinite; }
+    @keyframes aiGlow { 0%, 100% { box-shadow: 0 0 0 3px rgba(57, 215, 177, .14), 0 8px 22px rgba(19, 121, 111, .32); } 50% { box-shadow: 0 0 0 5px rgba(57, 215, 177, .23), 0 8px 28px rgba(19, 121, 111, .52); } }
+    .quantity-control { display: flex; align-items: stretch; gap: 5px; margin-top: 4px; direction: ltr; }
+    .product-quantity-input { flex: 1 1 auto; width: 1%; min-width: 0; margin-top: 0 !important; }
+    .qty-step-buttons { display: grid; grid-template-rows: repeat(2, 1fr); gap: 3px; flex: 0 0 42px; }
+    .qty-step-btn { min-height: 21px; display: grid; place-items: center; border: 1px solid #c8ddd4; border-radius: 8px; background: #eaf6f0; color: #145e55; touch-action: manipulation; }
+    .qty-step-btn:active { background: #c9eadc; transform: scale(.96); }
+    .ai-quick-prompts { padding: 8px 12px 7px; background: #fff; border-top: 1px solid #edf0ee; display: flex; gap: 7px; overflow-x: auto; }
+    .ai-quick-prompts button { min-height: 30px; flex: 0 0 auto; padding: 5px 10px !important; border-radius: 999px !important; font-size: 11px !important; line-height: 1.2; transition: background-color .15s ease, transform .15s ease; }
+    .ai-quick-prompts button[data-ai-prompt]::before { content: "✦"; margin-inline-end: 5px; color: #12866a; }
+    .ai-quick-prompts button:active { transform: scale(.96); }
+    .ai-input-hint { display: flex; align-items: center; gap: 8px; padding: 7px 13px 2px; color: #52665f; background: #fff; font-size: 11px; font-weight: 750; animation: aiHintIn .18s ease-out; }
+    .ai-input-hint-icon { width: 23px; height: 23px; display: grid; place-items: center; flex: 0 0 23px; border-radius: 50%; background: #e1f8ef; color: #087257; }
+    @keyframes aiHintIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    html.theme-dark .ai-quick-prompts, html.theme-dark .ai-input-hint { background: #fff; }
+    html.theme-dark .ai-input-hint { color: #52665f; }
+    html.theme-dark .glass-nav { background: #17191a !important; border-color: #373a3b !important; }
+    html.theme-dark .theme-toggle { border-color: #55595a; background: #252829; color: #f0f1f1; }
+    html.theme-dark .quick-top-btn { border-color: #535758; background: #272a2b; color: #f0f1f1; }
+    html.theme-dark header .text-slate-900 { color: #f0f1f1 !important; }
+    html.theme-dark header button[data-nav="cart"] { background: #e3e5e5 !important; color: #141617 !important; }
+    html.theme-dark .brand-cart-mark { background: #252829; color: #fff; }
+    html.theme-dark nav[aria-label="شريط التنقل السفلي"] { background: #17191a; border-color: #373a3b; }
+    html.theme-dark nav[aria-label="شريط التنقل السفلي"] button { color: #c3c6c6; }
+    html.theme-dark .app-view:not(#view-ai) .bg-white { background-color: #181a1b !important; }
+    html.theme-dark .app-view:not(#view-ai) .bg-slate-50,
+    html.theme-dark .app-view:not(#view-ai) .bg-slate-100 { background-color: #242728 !important; }
+    html.theme-dark .app-view:not(#view-ai) .bg-brand-50,
+    html.theme-dark .app-view:not(#view-ai) .bg-brand-100,
+    html.theme-dark .app-view:not(#view-ai) .bg-market-50,
+    html.theme-dark .app-view:not(#view-ai) .bg-market-100 { background-color: #272a2b !important; }
+    html.theme-dark .app-view:not(#view-ai) .text-slate-900,
+    html.theme-dark .app-view:not(#view-ai) .text-slate-800,
+    html.theme-dark .app-view:not(#view-ai) .text-slate-700,
+    html.theme-dark .app-view:not(#view-ai) .text-slate-600 { color: #eceeee !important; }
+    html.theme-dark .app-view:not(#view-ai) .text-slate-500,
+    html.theme-dark .app-view:not(#view-ai) .text-slate-400 { color: #b6babb !important; }
+    html.theme-dark .app-view:not(#view-ai) [class*="border-slate-"] { border-color: #3d4142 !important; }
+    html.theme-dark .app-view:not(#view-ai) input:not([type="radio"]),
+    html.theme-dark .app-view:not(#view-ai) textarea,
+    html.theme-dark .app-view:not(#view-ai) select { background-color: #242728 !important; color: #f1f2f2 !important; border-color: #505556 !important; }
+    html.theme-dark .app-view:not(#view-ai) .bg-brand-600,
+    html.theme-dark .app-view:not(#view-ai) .bg-brand-700,
+    html.theme-dark .app-view:not(#view-ai) .bg-market-600,
+    html.theme-dark .app-view:not(#view-ai) .bg-market-700 { background-color: #e3e5e5 !important; color: #141617 !important; }
+    html.theme-dark .app-view:not(#view-ai) .text-brand-700,
+    html.theme-dark .app-view:not(#view-ai) .text-brand-800,
+    html.theme-dark .app-view:not(#view-ai) .text-brand-900 { color: #ededed !important; }
+    html.theme-dark .home-hero { background: linear-gradient(125deg, #070808, #242627 82%) !important; }
+    html.theme-dark .home-department { background: #181a1b; border-color: #3d4142; }
+    html.theme-dark .home-department-fast { background: #202223; border-color: #3b3e3f; }
+    html.theme-dark .home-department-icon { background: #292c2d; }
+    html.theme-dark .home-department-copy strong { color: #f0f1f1; }
+    html.theme-dark .home-department-copy small { color: #b9bdbd; }
+    html.theme-dark .product-qty-label { color: #d9dddd; }
+    html.theme-dark .product-quantity-input { background: #242728 !important; color: #f1f2f2 !important; }
+    html.theme-dark .qty-step-btn { border-color: #555a5b; background: #2b2e2f; color: #f2f3f3; }
+    html.theme-dark .qty-step-btn:active { background: #444849; }
+    html.theme-dark #fabAiBtn { background: linear-gradient(120deg, #0b7567, #1667a0) !important; }
+    @media (max-width: 720px) {
+      header .app-brand-title { font-size: 15px !important; letter-spacing: -.025em; }
+      nav[aria-label="شريط التنقل السفلي"] { inset-inline: auto; left: 50%; right: auto; bottom: max(12px, env(safe-area-inset-bottom)); width: min(390px, calc(100% - 26px)); min-height: 0; padding: 7px; border: 1px solid #dce7e1; border-radius: 25px; background: rgba(255,255,255,.96); box-shadow: 0 12px 34px rgba(16, 32, 27, .18), 0 2px 7px rgba(16,32,27,.07); transform: translateX(-50%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+      nav[aria-label="شريط التنقل السفلي"] > div { height: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn { min-height: 60px; gap: 4px; border: 1px solid transparent; border-radius: 19px; background: transparent; color: #66736e; font-size: 11px; font-weight: 850; transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease; }
+      nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn:active { transform: scale(.94); }
+      nav[aria-label="شريط التنقل السفلي"] .mobile-nav-icon { width: 35px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: #eaf3ef; color: #146558; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+      nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn:nth-child(2) .mobile-nav-icon { background: #edf4df; color: #557b20; }
+      nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn:nth-child(3) .mobile-nav-icon { background: #fff1df; color: #9b5c10; }
+      nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn.text-brand-700 { border-color: transparent; background: linear-gradient(135deg, #176e5d, #174d43); color: #fff; box-shadow: 0 5px 14px rgba(20, 91, 76, .2); }
+      nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn.text-brand-700 .mobile-nav-icon { background: rgba(255,255,255,.17); color: #fff; transform: translateY(-1px); }
+      #fabAiBtn { left: 13px !important; bottom: 94px !important; }
+    }
+    html.theme-dark nav[aria-label="شريط التنقل السفلي"] { background: rgba(23,25,26,.97); border-color: #414546; box-shadow: 0 8px 28px rgba(0,0,0,.42); }
+    html.theme-dark nav[aria-label="شريط التنقل السفلي"] .mobile-nav-icon { background: #2b2e2f; color: #e3e5e5; }
+    html.theme-dark nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn:nth-child(2) .mobile-nav-icon { background: #30362b; color: #d3ed9a; }
+    html.theme-dark nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn:nth-child(3) .mobile-nav-icon { background: #393126; color: #ffd29a; }
+    html.theme-dark nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn.text-brand-700 { border-color: #55595a; background: #e4e6e6; color: #181a1b; box-shadow: 0 5px 14px rgba(0,0,0,.24); }
+    html.theme-dark nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn.text-brand-700 .mobile-nav-icon { background: #252829; color: #fff; }
+    .ai-fab { left: 16px; bottom: 24px; z-index: 35; display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: transparent; color: #18342f; text-align: right; }
+    .ai-fab-tip { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 49px; justify-content: center; padding: 7px 13px; border: 1px solid #dceae5; border-radius: 17px 17px 17px 6px; background: rgba(255,255,255,.98); box-shadow: 0 7px 24px rgba(13,67,55,.16); }
+    .ai-fab-tip::after { content: ""; position: absolute; left: -5px; bottom: 11px; width: 9px; height: 9px; transform: rotate(45deg); border-left: 1px solid #dceae5; border-bottom: 1px solid #dceae5; background: #fff; }
+    .ai-fab-tip small { color: #16816b; font-size: 9px; line-height: 1.2; font-weight: 900; }
+    .ai-fab-tip strong { color: #203b35; font-size: 12px; line-height: 1.25; font-weight: 900; white-space: nowrap; }
+    .ai-fab-robot { position: relative; width: 60px; height: 60px; flex: 0 0 60px; display: grid; place-items: center; border: 3px solid rgba(255,255,255,.96); border-radius: 50%; background: linear-gradient(145deg, #4ae0b0 0%, #138a77 53%, #225a9d 100%); color: #fff; box-shadow: 0 0 0 4px rgba(30,170,135,.16), 0 9px 24px rgba(15,91,79,.33); transition: transform .2s ease, box-shadow .2s ease; animation: aiRobotPulse 3s ease-in-out infinite; }
+    .ai-fab-robot i { width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.16)); }
+    .ai-fab-robot::after { content: ""; position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: #c8ff68; box-shadow: 0 0 9px rgba(200,255,104,.9); }
+    .ai-fab:hover .ai-fab-robot { transform: translateY(-2px) rotate(-4deg); box-shadow: 0 0 0 5px rgba(30,170,135,.19), 0 13px 28px rgba(15,91,79,.38); }
+    .ai-fab:active .ai-fab-robot { transform: scale(.94); }
+    @keyframes aiRobotPulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(30,170,135,.15), 0 9px 24px rgba(15,91,79,.3); } 50% { box-shadow: 0 0 0 7px rgba(30,170,135,.2), 0 11px 28px rgba(15,91,79,.36); } }
+    html.theme-dark .ai-fab-tip { border-color: #414a47; background: #f6f8f7; }
+    html.theme-dark .ai-fab-tip::after { border-color: #414a47; background: #f6f8f7; }
+    @media (max-width: 720px) { .ai-fab { left: 13px; bottom: 94px; } }
+    @media (prefers-reduced-motion: reduce) { .ai-glow, .ai-fab-robot { animation: none !important; transition: none !important; } nav[aria-label="شريط التنقل السفلي"] .mob-nav-btn, nav[aria-label="شريط التنقل السفلي"] .mobile-nav-icon { transition: none !important; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -247,7 +375,7 @@
         <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-brand-600 shrink-0">
           <i data-lucide="smartphone" class="w-4 h-4"></i>
         </span>
-        <p class="truncate font-semibold">تطبيق <span class="text-brand-200">اطلب على السريع</span> — تجربة سريعة وسهلة على الموبايل وقريباً على جوجل بلاي</p>
+        <p class="truncate font-semibold">تطبيق <span class="text-brand-200">Quick Shop</span> — تجربة سريعة وسهلة على الموبايل وقريباً على جوجل بلاي</p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="openInstallBtn" type="button" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-3 py-1.5 rounded-full text-xs transition whitespace-nowrap">
@@ -266,10 +394,18 @@
       <!-- Brand -->
       <button type="button" data-nav="home" class="flex items-center gap-2.5 text-right group shrink-0">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-md shadow-brand-600/20 group-hover:scale-105 transition">
-          <span aria-hidden="true" class="brand-zap">⚡</span>
+          <span aria-hidden="true" class="brand-cart-mark">
+            <svg viewBox="0 0 48 40" fill="none" aria-hidden="true">
+              <path d="M2 10h9M5 17h7M7 24h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M16 7h5l4 19h15l5-14H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M26 16h15M28 21h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".75" />
+              <circle cx="27" cy="32" r="2.2" fill="currentColor" />
+              <circle cx="39" cy="32" r="2.2" fill="currentColor" />
+            </svg>
+          </span>
         </div>
         <div>
-          <div class="font-black text-base sm:text-xl leading-none text-slate-900">اطلب على السريع</div>
+          <div class="font-black text-base sm:text-xl app-brand-title leading-none text-slate-900">Quick Shop</div>
           <div class="text-[11px] sm:text-xs font-semibold text-brand-700 mt-0.5">خضار طازج وسوبر ماركت</div>
         </div>
       </button>
@@ -285,6 +421,13 @@
 
       <!-- Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button id="themeToggle" type="button" class="theme-toggle" aria-label="الوضع حسب الهاتف" title="الوضع حسب الهاتف">
+          <i data-lucide="monitor" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <button type="button" data-nav="fast" class="quick-top-btn" aria-label="افتح على السريع">
+          <i data-lucide="zap" class="w-4 h-4" aria-hidden="true"></i>
+          <span>السريع</span>
+        </button>
         <button type="button" data-nav="cart" class="relative flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-brand-600/20">
           <i data-lucide="shopping-basket" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           <span class="hidden sm:inline">السلة</span>
@@ -337,7 +480,7 @@
         <div class="space-y-1.5 max-w-2xl">
           <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-bold text-brand-200">
             <i data-lucide="bot" class="w-4 h-4"></i>
-            مساعد اطلب على السريع الذكي
+            مساعد Quick Shop الذكي
           </div>
           <h3 class="text-xl sm:text-2xl font-black">محتار في صنف؟ ابعت صورته أو اسألنا!</h3>
           <p class="senior-text-lg text-sm text-slate-200 font-semibold">
@@ -514,16 +657,16 @@
     <section id="view-ai" class="app-view hidden fade-in">
       <div class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden flex flex-col h-[calc(100vh-205px)] min-h-[520px] max-h-[760px]">
         <!-- AI Header -->
-        <div class="bg-gradient-to-l from-slate-900 to-brand-900 text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div class="ai-assistant-header text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-brand-500 text-slate-950 flex items-center justify-center shadow shrink-0">
-              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            <div class="ai-bot-badge w-11 h-11 rounded-2xl flex items-center justify-center shadow shrink-0">
+              <i data-lucide="bot" class="w-6 h-6"></i>
             </div>
             <div>
-              <h1 class="font-black text-base sm:text-lg leading-tight">مساعد «اطلب على السريع» الذكي</h1>
+              <h1 class="font-black text-base sm:text-lg leading-tight">مساعد Quick Shop الذكي</h1>
               <p class="text-xs text-brand-200 font-semibold flex items-center gap-1.5 mt-0.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-                جاهز يرد عليك ويفحص أي صورة فوراً
+                اكتب اسم الصنف لعرض حالته في المتجر
               </p>
             </div>
           </div>
@@ -544,7 +687,7 @@
         <div id="aiMessages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#f8faf8]"></div>
 
         <!-- Quick Prompts & Demo Photo Scans -->
-        <div class="px-3 sm:px-4 pt-2 pb-1 bg-white border-t border-slate-100 flex gap-2 overflow-x-auto no-scrollbar">
+        <div class="ai-quick-prompts no-scrollbar">
           <button type="button" data-demo-photo="طماطم" class="shrink-0 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full border border-emerald-200 transition">📸 جرّب صورة طماطم</button>
           <button type="button" data-demo-photo="أفوكادو" class="shrink-0 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 px-3 py-1.5 rounded-full border border-rose-200 transition">📸 جرّب صورة أفوكادو</button>
           <button type="button" data-demo-photo="فراولة" class="shrink-0 text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full border border-amber-200 transition">📸 جرّب صورة فراولة</button>
@@ -568,6 +711,8 @@
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
+
+        <div id="aiInputHint" class="ai-input-hint"><span class="ai-input-hint-icon"><i data-lucide="bot" class="w-3.5 h-3.5" aria-hidden="true"></i></span><span>ممكن أساعدك في طلبك — اسأل عن توفر صنف أو اكتب اسمه بعد رفع صورته.</span></div>
 
         <!-- Input Form -->
         <form id="aiForm" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2">
@@ -721,51 +866,25 @@
   </main>
 
   <!-- Floating AI Button (Mobile/Desktop when not inside AI view) -->
-  <button id="fabAiBtn" type="button" data-nav="ai" class="fixed left-4 bottom-20 md:bottom-6 z-30 bg-slate-900 hover:bg-brand-700 text-white px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full shadow-xl flex items-center gap-1.5 sm:gap-2 font-extrabold text-xs sm:text-sm transition border border-white/15">
-    <i data-lucide="sparkles" class="w-4 h-4 text-brand-200"></i>
-    <span>اسأل المساعد الذكي</span>
+  <button id="fabAiBtn" type="button" data-nav="ai" aria-label="افتح مساعد Quick Shop الذكي" class="ai-fab fixed">
+    <span class="ai-fab-tip"><small>مساعدك الذكي</small><strong>تفضل، اطلب اللي تحتاجه</strong></span>
+    <span class="ai-fab-robot"><i data-lucide="bot" aria-hidden="true"></i></span>
   </button>
-
-  <!-- Mobile Sticky Mini Cart Bar -->
-  <div id="miniCartBar" class="hidden md:hidden fixed bottom-[68px] inset-x-3 z-30">
-    <button type="button" data-nav="cart" class="w-full bg-brand-700 hover:bg-brand-800 text-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center justify-between gap-3 transition">
-      <div class="flex items-center gap-2 font-extrabold text-sm">
-        <span id="miniCartCount" class="bg-white text-brand-800 min-w-[24px] h-6 px-1.5 rounded-full text-xs font-black inline-flex items-center justify-center">0</span>
-        <span>عرض السلة وإتمام الطلب</span>
-      </div>
-      <span id="miniCartTotal" class="font-black text-sm">0 ج.م</span>
-    </button>
-  </div>
 
   <!-- Mobile Bottom Navigation Bar (App / Google Play style) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-nav border-t border-slate-200 safe-bottom shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" aria-label="شريط التنقل السفلي">
-    <div class="grid grid-cols-6 h-16">
+    <div class="grid grid-cols-3 h-16">
       <button type="button" data-nav="home" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
-        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="mobile-nav-icon"><i data-lucide="house" class="w-4 h-4" aria-hidden="true"></i></span>
         <span>الرئيسية</span>
       </button>
-      <button type="button" data-nav="fast" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
-        <i data-lucide="zap" class="w-5 h-5"></i>
-        <span>السريع</span>
-      </button>
       <button type="button" data-nav="veg" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
-        <i data-lucide="carrot" class="w-5 h-5"></i>
+        <span class="mobile-nav-icon"><i data-lucide="leaf" class="w-4 h-4" aria-hidden="true"></i></span>
         <span>الخضار</span>
       </button>
       <button type="button" data-nav="super" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
-        <i data-lucide="store" class="w-5 h-5"></i>
-        <span>السوبر</span>
-      </button>
-      <button type="button" data-nav="ai" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
-        <i data-lucide="sparkles" class="w-5 h-5"></i>
-        <span>المساعد</span>
-      </button>
-      <button type="button" data-nav="cart" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
-        <span class="relative inline-flex">
-          <i data-lucide="shopping-basket" class="w-5 h-5"></i>
-          <span id="mobCartBadge" class="absolute -top-1.5 -left-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-black flex items-center justify-center hidden shadow-sm">0</span>
-        </span>
-        <span>السلة</span>
+        <span class="mobile-nav-icon"><i data-lucide="shopping-basket" class="w-4 h-4" aria-hidden="true"></i></span>
+        <span>السوبر ماركت</span>
       </button>
     </div>
   </nav>
@@ -777,7 +896,7 @@
         <i data-lucide="check" class="w-9 h-9"></i>
       </div>
       <h2 class="text-2xl font-black text-slate-900">طلبك وصلنا بنجاح! 🎉</h2>
-      <p class="text-sm font-semibold text-slate-600">شكراً لتعاملك مع <span class="font-extrabold text-brand-700">اطلب على السريع</span>. المندوب هيوصلك خلال 30-45 دقيقة.</p>
+      <p class="text-sm font-semibold text-slate-600">شكراً لتعاملك مع <span class="font-extrabold text-brand-700">Quick Shop</span>. المندوب هيوصلك خلال 30-45 دقيقة.</p>
       <div id="orderModalDetails" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-right text-sm space-y-1.5"></div>
       <button id="closeOrderModalBtn" type="button" class="senior-btn w-full bg-brand-600 hover:bg-brand-700 text-white font-extrabold py-3 rounded-2xl text-sm transition">
         رجوع للرئيسية
@@ -789,7 +908,7 @@
   <div id="installModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-black text-slate-900">📱 ثبّت تطبيق اطلب على السريع</h2>
+        <h2 class="text-xl font-black text-slate-900">📱 ثبّت تطبيق Quick Shop</h2>
         <button id="closeInstallModalBtn" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -884,7 +1003,7 @@
       chatMessages: [
         {
           role: 'ai',
-          text: 'أهلاً بيك في «اطلب على السريع»! 👋\nأنا مساعدك الذكي.. تقدر تسألني عن أي صنف أو ترفع صورة لورقة الطلبات أو المنتج، وأنا هقولك فوراً هل هو موجود ولا مش موجود ولا لسه هيتضاف قريب.',
+          text: 'أهلاً بيك في Quick Shop! 👋\nاسأل عن صنف أو ارفع صورة واكتب اسم المنتج عشان تعرف حالته في المتجر: متوفر، غير متوفر، أو هيتوفر قريباً.',
           items: []
         }
       ]
@@ -928,12 +1047,55 @@
       }
     }
 
+    const THEME_STORAGE_KEY = 'otlob_theme_preference';
+    const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+    let themePreference = 'system';
+    try {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme === 'light' || savedTheme === 'dark') themePreference = savedTheme;
+    } catch (e) {}
+
+    function applyThemePreference(preference) {
+      themePreference = preference;
+      if (preference === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', preference);
+
+      const isDark = preference === 'dark' || (preference === 'system' && themeMedia.matches);
+      document.documentElement.classList.toggle('theme-dark', isDark);
+      document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+      const button = document.getElementById('themeToggle');
+      if (button) {
+        const icon = preference === 'system' ? 'monitor' : (isDark ? 'moon' : 'sun');
+        const label = preference === 'system' ? 'الوضع حسب الهاتف' : (isDark ? 'الوضع الغامق' : 'الوضع الفاتح');
+        button.setAttribute('aria-label', label + '؛ اضغط للتبديل');
+        button.title = label + '؛ اضغط للتبديل';
+        button.innerHTML = `<i data-lucide="${icon}" class="w-5 h-5" aria-hidden="true"></i>`;
+        refreshIcons();
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = { system: 'light', light: 'dark', dark: 'system' }[themePreference] || 'system';
+      applyThemePreference(next);
+      try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
+    });
+    const syncSystemTheme = () => {
+      if (themePreference === 'system') applyThemePreference('system');
+    };
+    if (typeof themeMedia.addEventListener === 'function') themeMedia.addEventListener('change', syncSystemTheme);
+    else if (typeof themeMedia.addListener === 'function') themeMedia.addListener(syncSystemTheme);
+
     // ==================== NAVIGATION ====================
     function navigate(view) {
       state.view = view;
       document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById('view-' + view);
-      if (target) target.classList.remove('hidden');
+      if (target) {
+        target.classList.remove('hidden');
+        if (typeof target.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          target.animate([{ opacity: 0.88, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 190, easing: 'cubic-bezier(.2,.75,.25,1)' });
+        }
+      }
 
       // Update Desktop nav styling
       document.querySelectorAll('.desk-nav-btn').forEach(btn => {
@@ -981,7 +1143,7 @@
 
     function changeQty(id, delta) {
       const p = getProduct(id);
-      const step = p && supportsFractionalQty(p) ? 0.5 : 1;
+      const step = quantityStep(p);
       const next = Math.round(((state.cart[id] || 0) + (delta * step)) * 100) / 100;
       if (next <= 0) {
         delete state.cart[id];
@@ -1021,8 +1183,10 @@
       const { count, total } = getCartStats();
       document.getElementById('headerCartCount').textContent = count;
       const mobBadge = document.getElementById('mobCartBadge');
-      mobBadge.textContent = count;
-      mobBadge.classList.toggle('hidden', count === 0);
+      if (mobBadge) {
+        mobBadge.textContent = count;
+        mobBadge.classList.toggle('hidden', count === 0);
+      }
       const miniBar = document.getElementById('miniCartBar');
       if (miniBar) {
         document.getElementById('miniCartCount').textContent = count;
@@ -1040,6 +1204,10 @@
     // ==================== PRODUCT CARD RENDERER ====================
     function supportsFractionalQty(p) {
       return p.unit === 'كيلو' || p.unit === 'كرتونة';
+    }
+
+    function quantityStep(p) {
+      return p && supportsFractionalQty(p) ? 0.25 : 1;
     }
 
     function formatProductQty(p, qty) {
@@ -1068,9 +1236,16 @@
       const btnBg = isVeg ? 'bg-brand-600 hover:bg-brand-700' : 'bg-market-600 hover:bg-market-700';
       const borderHover = isVeg ? 'hover:border-brand-300' : 'hover:border-market-300';
       const amountSelector = `
-        <label class="product-qty-label block mb-2 font-extrabold">الكمية المطلوبة بـ ${p.unit}
-          <input data-product-qty="${p.id}" type="number" inputmode="${supportsFraction ? 'decimal' : 'numeric'}" min="${supportsFraction ? '0.01' : '1'}" step="${supportsFraction ? '0.01' : '1'}" value="1" aria-label="الكمية المطلوبة بـ ${p.unit} من ${p.name}" class="product-quantity-input mt-1 w-full rounded-xl px-3 focus:outline-none focus:ring-2 focus:ring-brand-500" />
-        </label>`;
+        <div class="product-qty-field mb-2">
+          <div class="product-qty-label font-extrabold">الكمية المطلوبة بـ ${p.unit}</div>
+          <div class="quantity-control">
+            <input data-product-qty="${p.id}" type="number" inputmode="${supportsFraction ? 'decimal' : 'numeric'}" min="${supportsFraction ? '0.01' : '1'}" step="${supportsFraction ? '0.01' : '1'}" value="1" aria-label="الكمية المطلوبة بـ ${p.unit} من ${p.name}" class="product-quantity-input rounded-xl px-3 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <div class="qty-step-buttons" aria-label="تغيير الكمية">
+              <button type="button" data-product-qty-step="${p.id}" data-direction="1" class="qty-step-btn" aria-label="زيادة كمية ${p.name}"><i data-lucide="chevron-up" class="w-4 h-4" aria-hidden="true"></i></button>
+              <button type="button" data-product-qty-step="${p.id}" data-direction="-1" class="qty-step-btn" aria-label="تقليل كمية ${p.name}"><i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>`;
       const cartStatus = qty > 0 ? `<div class="product-in-cart rounded-lg px-2.5 py-1.5 mb-2 text-xs font-extrabold">في السلة: ${formatProductQty(p, qty)}</div>` : '';
       const actionHtml = `${amountSelector}${cartStatus}<button type="button" data-add="${p.id}" class="senior-btn mt-auto w-full ${btnBg} text-white font-extrabold text-xs sm:text-sm py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
              <i data-lucide="plus" class="w-4 h-4"></i> ${qty > 0 ? 'أضف كمية أخرى' : 'أضف للسلة'}
@@ -1278,8 +1453,8 @@
     function analyzeUserMessage(rawText, hasImage, imageName) {
       const text = (rawText || '').trim().toLowerCase();
 
-      // Payment question
-      if (text.includes('دفع') || text.includes('فيزا') || text.includes('انستا') || text.includes('إنستا') || text.includes('كاش') || text.includes('محفظة')) {
+      // Check the uploaded item first so a photo request always gets an availability answer.
+      if (!hasImage && (text.includes('دفع') || text.includes('فيزا') || text.includes('انستا') || text.includes('إنستا') || text.includes('كاش') || text.includes('محفظة'))) {
         return {
           text: 'عندنا 3 طرق دفع سهلة في السلة:\n1. الدفع عند الاستلام (كاش للمندوب)\n2. بطاقة فيزا أو ماستركارد\n3. محفظة إلكترونية (فودافون كاش / InstaPay)',
           items: []
@@ -1287,7 +1462,7 @@
       }
 
       // Budget / meal suggestion
-      if (text.includes('غداء') || text.includes('وجبة') || text.includes('150') || text.includes('اقتراح')) {
+      if (!hasImage && (text.includes('غداء') || text.includes('وجبة') || text.includes('150') || text.includes('اقتراح'))) {
         const mealItems = [getProduct('s5'), getProduct('v1'), getProduct('v4'), getProduct('v3'), getProduct('s1')].filter(Boolean);
         const sum = mealItems.reduce((a, p) => a + p.price, 0);
         return {
@@ -1313,12 +1488,12 @@
         const unavail = matched.filter(p => p.status === 'unavailable').length;
         const soon = matched.filter(p => p.status === 'coming_soon').length;
         const parts = [];
-        if (avail) parts.push(`${avail} موجود`);
-        if (unavail) parts.push(`${unavail} مش موجود حالياً`);
-        if (soon) parts.push(`${soon} لسه هيتضاف قريب`);
+        if (avail) parts.push(`${avail} متوفر`);
+        if (unavail) parts.push(`${unavail} غير متوفر حالياً`);
+        if (soon) parts.push(`${soon} هيتوفر قريباً`);
 
         return {
-          text: (hasImage ? 'فحصت الصورة والرسالة بتاعتك! ' : 'تمام، فحصت لك المخزن! ') + `النتيجة: (${parts.join(' • ')}). شوف التفاصيل تحت:`,
+          text: (hasImage ? 'لقيت الصنف في بيانات المتجر. ' : 'تمام، فحصت لك بيانات المتجر. ') + `الحالة: (${parts.join(' • ')}). شوف التفاصيل تحت:`,
           items: matched
         };
       }
@@ -1326,14 +1501,14 @@
       // Image uploaded with no specific keyword
       if (hasImage) {
         return {
-          text: 'استلمت الصورة بوضوح! 📸\nتقدر تقولي الصنف اللي فيها إيه بالظبط (مثال: طماطم، أفوكادو، فراولة، لبن، رز...) وأنا هأكدلك فوراً هو موجود ولا مش موجود ولا لسه هيتضاف قريب. ودول عينة سريعة لحالة بعض الأصناف:',
-          items: [getProduct('v1'), getProduct('o1'), getProduct('c1')].filter(Boolean)
+          text: 'الصورة وصلت 📸 لكن النسخة الحالية ما بتتعرفش بصرياً على اسم المنتج من الصورة وحدها. اكتب اسم الصنف أو وصفه، وسأعرض لك حالته المسجلة مباشرة: متوفر، غير متوفر حالياً، أو هيتوفر قريباً.',
+          items: []
         };
       }
 
       // General fallback
       return {
-        text: 'أنا هنا أساعدك في أي حاجة! اسألني مثلاً:\n• «موجود طماطم ولبن؟» (أصناف متاحة)\n• «في أفوكادو أو زيت زيتون؟» (غير متوفرة حالياً مع بدائل)\n• «في فراولة أو لحمة؟» (لسه هتتضاف قريب)\nأو اضغط على زر الصورة 📷 عشان ترفع صورة المنتج أو ورقة الطلبات.',
+        text: 'مش لاقي الصنف في بيانات المتجر. اكتب اسمه أو اسأل عن حالة صنف مسجل، وهعرض لك النتيجة: متوفر، غير متوفر حالياً، أو هيتوفر قريباً.',
         items: []
       };
     }
@@ -1369,7 +1544,7 @@
                 <div class="min-w-0">
                   <span class="inline-block text-[10px] font-black bg-rose-600 text-white px-2 py-0.5 rounded-full">✕ مش موجود حالياً</span>
                   <div class="font-extrabold text-sm text-slate-900 truncate mt-0.5">${p.name}</div>
-                  <div class="text-xs font-semibold text-rose-800">خلص مؤقتاً من المخزن</div>
+                  <div class="text-xs font-semibold text-rose-800">غير متوفر الآن، وهنحاول نوفره قريباً</div>
                 </div>
               </div>
               <button type="button" data-notify="${p.id}" class="shrink-0 text-xs font-extrabold px-3 py-2 rounded-xl transition ${isNotified ? 'bg-slate-800 text-white' : 'bg-white border border-rose-300 text-rose-700 hover:bg-rose-100'}">
@@ -1455,6 +1630,7 @@
       });
 
       if (textOverride === undefined) input.value = '';
+      document.getElementById('aiInputHint').classList.toggle('hidden', Boolean(input.value.trim()));
       clearAttachedImage();
       renderChat();
     }
@@ -1510,6 +1686,19 @@
         const card = addBtn.closest('article');
         const amount = Number(card?.querySelector('[data-product-qty]')?.value || 1);
         addToCart(addBtn.dataset.add, amount);
+        return;
+      }
+
+      const productStepBtn = e.target.closest('[data-product-qty-step]');
+      if (productStepBtn) {
+        const product = getProduct(productStepBtn.dataset.productQtyStep);
+        const input = productStepBtn.closest('article')?.querySelector('[data-product-qty]');
+        if (!product || !input) return;
+        const min = supportsFractionalQty(product) ? 0.25 : 1;
+        const current = Number(input.value);
+        const amount = Number.isFinite(current) && current > 0 ? current : min;
+        const next = Math.max(min, Math.round((amount + Number(productStepBtn.dataset.direction) * quantityStep(product)) * 100) / 100);
+        input.value = String(next);
         return;
       }
 
@@ -1666,6 +1855,9 @@
       e.preventDefault();
       sendAiMessage();
     });
+    document.getElementById('aiInput').addEventListener('input', e => {
+      document.getElementById('aiInputHint').classList.toggle('hidden', Boolean(e.target.value.trim()));
+    });
     document.getElementById('clearChatBtn').addEventListener('click', () => {
       state.chatMessages = [state.chatMessages[0]];
       clearAttachedImage();
@@ -1736,6 +1928,7 @@
     });
 
     // Init
+    applyThemePreference(themePreference);
     updateAllViews();
     navigate('home');
   </script>
