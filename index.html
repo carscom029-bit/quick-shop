@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>اطلب على السريع | خضار وسوبر ماركت أونلاين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  
+  
+  
+  <script>
+    if (window.tailwind) window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'system-ui', '-apple-system', 'Segoe UI', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            market: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --base-scale: 1;
+    }
+    html, body {
+      font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: #f6f8f5;
+      color: #0f172a;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    body.senior-mode {
+      font-size: 18px;
+    }
+    body.senior-mode .senior-text-lg {
+      font-size: 1.25rem !important;
+      line-height: 1.6 !important;
+    }
+    body.senior-mode .senior-btn {
+      padding-top: 0.9rem !important;
+      padding-bottom: 0.9rem !important;
+      font-size: 1.08rem !important;
+    }
+    body.senior-mode .senior-price {
+      font-size: 1.45rem !important;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .fade-in {
+      animation: fadeIn 0.24s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: toastSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .pulse-dot {
+      animation: pulseDot 1.8s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+      /* Distinctive storefront, kept lightweight for mobile */
+    :root { color-scheme: light; --ink: #122522; --muted: #61736f; --paper: #f4f7f5; --green: #14786d; --lime: #c9f36a; }
+    html, body { background: var(--paper); color: var(--ink); }
+    body { -webkit-font-smoothing: antialiased; }
+    .glass-nav { background: #fbfcfb; backdrop-filter: none; -webkit-backdrop-filter: none; border-color: #e2eae6 !important; box-shadow: 0 1px 2px rgba(18,37,34,.05) !important; }
+    .bg-brand-600 { background-color: var(--green) !important; }
+    .bg-brand-700 { background-color: #105f56 !important; }
+    .text-brand-700, .text-brand-800, .text-brand-900 { color: #145e55 !important; }
+    .border-brand-600 { border-color: var(--green) !important; }
+    header .bg-gradient-to-br { background-color: var(--green) !important; }
+    .bg-gradient-to-br { background-image: none !important; background-color: #edf3f0 !important; }
+    .bg-gradient-to-l { background-image: none !important; background-color: #183a34 !important; }
+    .home-hero { min-height: 300px; background: linear-gradient(125deg, #102a27 0%, #16443c 68%, #1c5145 100%); box-shadow: none; }
+    .home-hero-mark { position: absolute; inset-inline-end: 7%; top: 50%; transform: translateY(-50%); width: clamp(120px, 19vw, 230px); aspect-ratio: 1; display: grid; place-items: center; border: 1px solid rgba(223,255,242,.14); border-radius: 50%; background: rgba(236,255,246,.07); }
+    .home-hero-mark::before { content: ''; position: absolute; inset: 12%; border: 1px solid rgba(223,255,242,.14); border-radius: 50%; }
+    .home-hero-mark span { font-size: clamp(3.5rem, 9vw, 7rem); line-height: 1; }
+    .home-cta-primary { background: var(--lime); color: #142820; }
+    .home-cta-secondary { border: 1px solid rgba(255,255,255,.3); color: white; background: rgba(255,255,255,.06); }
+    .home-department-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .8rem; }
+    .home-department { display: flex; align-items: center; gap: 1rem; min-width: 0; min-height: 136px; padding: 1.2rem; border: 1px solid #e2eae6; border-radius: 1.25rem; background: #fff; box-shadow: 0 2px 6px rgba(18,37,34,.04); transition: border-color .15s ease, transform .15s ease; }
+    .home-department:active { transform: scale(.99); }
+    .home-department-fast { background: #eaf3dc; border-color: #d5e4b8; }
+    .home-department-icon { display: grid; place-items: center; flex: 0 0 58px; width: 58px; height: 58px; border-radius: 18px; background: #edf3f0; font-size: 1.9rem; }
+    .home-department-fast .home-department-icon { background: #d9edaa; }
+    .home-department-veg .home-department-icon { background: #e0f1e9; }
+    .home-department-super .home-department-icon { background: #e9eaf4; }
+    .home-department-copy { display: grid; gap: .2rem; min-width: 0; }
+    .home-department-copy strong { font-size: 1.18rem; font-weight: 900; color: #172a26; }
+    .home-department-copy small { color: #60706b; font-size: .86rem; font-weight: 650; line-height: 1.5; }
+    .home-department-arrow { margin-inline-start: auto; color: #39746a; font-size: 1.45rem; font-weight: 900; }
+    .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl { box-shadow: 0 2px 6px rgba(18,37,34,.06) !important; }
+    .product-qty-label { color: #334b45; font-size: .84rem; line-height: 1.45; }
+    .product-quantity-input { min-height: 46px; background: #f7faf8 !important; color: #153a33 !important; border: 1.5px solid #879b93 !important; font-size: 1rem !important; font-weight: 800 !important; }
+    .product-in-cart { color: #145e55; background: #eaf3dc; border: 1px solid #d5e4b8; }
+    .rounded-3xl { border-radius: 1.15rem !important; }
+    .rounded-2xl { border-radius: .9rem !important; }
+    .fade-in, .toast-enter, .pulse-dot { animation: none !important; }
+    button { touch-action: manipulation; }
+    #view-veg > div:first-child { background-image: none !important; background-color: #155c4b !important; }
+    #view-super > div:first-child { background-image: none !important; background-color: #34433e !important; }
+    @media (max-width: 720px) {
+      .home-hero { min-height: 280px; }
+      .home-hero-mark { inset-inline-end: -1.5rem; top: 68%; opacity: .42; width: 140px; }
+      .home-hero > .relative { max-width: 100%; }
+      .home-department-grid { grid-template-columns: 1fr; gap: .55rem; }
+      .home-department { min-height: 104px; padding: .95rem 1rem; gap: 1rem; }
+      .home-department-icon { flex-basis: 54px; width: 54px; height: 54px; font-size: 1.8rem; }
+      .home-department-copy strong { font-size: 1.15rem; }
+      .home-department-copy small { font-size: .85rem; }
+      main { padding-top: .75rem !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    /* Local layout fallback: the page stays usable if the Tailwind CDN is slow or offline. */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    i[data-lucide] { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; font-style: normal; }
+    i[data-lucide="shopping-basket"]:empty::before { content: "🛒"; }
+    i[data-lucide="home"]:empty::before { content: "⌂"; }
+    i[data-lucide="zap"]:empty::before { content: "⚡"; }
+    i[data-lucide="leaf"]:empty::before { content: "🥬"; }
+    i[data-lucide="shopping-cart"]:empty::before { content: "🛒"; }
+    i[data-lucide="bot"]:empty::before, i[data-lucide="message-circle"]:empty::before { content: "💬"; }
+    i[data-lucide="camera"]:empty::before { content: "📷"; }
+    i[data-lucide="sparkles"]:empty::before { content: "✨"; }
+    i[data-lucide="arrow-left"]:empty::before, i[data-lucide="chevron-left"]:empty::before { content: "←"; }
+    i[data-lucide="plus"]:empty::before { content: "+"; }
+    .brand-zap { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 14px; color: white; font-size: 1.3rem; background: #14786d; }
+    .hidden { display: none !important; }
+    .max-w-6xl { width: 100%; max-width: 72rem; margin-inline: auto; }
+    header { position: sticky; top: 0; z-index: 40; }
+    header > div { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-inline: 12px; }
+    header nav { display: none; }
+    header > div > button[data-nav="home"] { display: flex; align-items: center; gap: 10px; border: 0; background: transparent; text-align: right; }
+    header > div > button[data-nav="home"] > div:first-child { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 14px; }
+    header > div > div:last-child { display: flex; align-items: center; gap: 8px; }
+    header > div > div:last-child > button { min-height: 40px; border-radius: 11px; padding: 7px 10px; }
+    header > div > div:last-child > button[data-nav="cart"] { display: flex; align-items: center; gap: 6px; color: white; }
+    main { width: 100%; max-width: 72rem; margin-inline: auto; padding: 16px 12px 110px; }
+    .app-view:not(.hidden) { display: flex; flex-direction: column; gap: 24px; }
+    #view-home section { display: block; }
+    #view-home .home-department-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #view-home .home-hero { overflow: hidden; padding: 20px; }
+    #view-home .home-hero > .relative { position: relative; z-index: 1; width: 100%; }
+    #view-home .home-hero h1, #view-home .home-hero p { margin: 0; }
+    #view-home .home-hero h1 { margin-top: 12px; margin-bottom: 10px; }
+    #view-home .home-hero p { margin-bottom: 12px; }
+    #view-home .home-hero > .relative > span { display: inline-flex; align-items: center; gap: 8px; }
+    #view-home .home-hero > .relative > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
+    #view-home .home-cta-primary, #view-home .home-cta-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 14px; border-radius: 12px; font-weight: 800; }
+    #view-home .home-department-grid { margin-top: 12px; }
+    #view-home .home-department { text-align: right; }
+    #homePopularGrid, #fastEssentialsGrid, #vegGrid, #superGrid, #fastBundlesGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #fastBundlesGrid { grid-template-columns: 1fr; }
+    #homePopularGrid article, #fastEssentialsGrid article, #vegGrid article, #superGrid article { display: flex; flex-direction: column; min-width: 0; }
+    #playBanner > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    #playBanner p { margin: 0; }
+    nav[aria-label="شريط التنقل السفلي"] { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; display: flex; justify-content: space-around; align-items: center; min-height: 64px; background: #fff; border-top: 1px solid #e2eae6; padding: 6px 4px max(6px, env(safe-area-inset-bottom)); }
+    nav[aria-label="شريط التنقل السفلي"] > div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; width: 100%; height: 64px; }
+    nav[aria-label="شريط التنقل السفلي"] button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: transparent; color: #53645f; font-size: 11px; line-height: 1.25; font-weight: 700; }
+    @media (max-width: 720px) {
+      #playBanner { display: none !important; }
+      header > div > button[data-nav="home"] > div:last-child > div:last-child { display: none; }
+      header > div > button[data-nav="home"] > div:last-child > div:first-child { font-size: 14px; }
+      #view-home .home-hero { width: 100%; position: relative; overflow: hidden; min-height: 250px; padding: 16px; color: #fff; text-align: right; }
+      #view-home .home-hero h1 { font-size: 25px; line-height: 1.32; }
+      #view-home .home-hero p { max-width: 82%; font-size: 14px; line-height: 1.65; }
+      #view-home .home-hero-mark { width: 118px; opacity: .38; inset-inline-end: -18px; top: 68%; }
+      #view-home .home-hero > .relative { position: relative; z-index: 1; width: 100%; max-width: 100%; }
+      #view-home .home-hero .home-cta-primary { color: #142820; background: #c9f36a; }
+      #view-home .home-hero .home-cta-secondary { color: #fff; background: rgba(255,255,255,.08); }
+      #view-home .home-hero > .relative > div:last-child { flex-wrap: nowrap; gap: 6px; }
+      #view-home .home-cta-primary, #view-home .home-cta-secondary { flex: 1 1 0; min-width: 0; padding-inline: 8px; font-size: 12px; white-space: nowrap; }
+      #homePopularGrid article, #fastEssentialsGrid article, #vegGrid article, #superGrid article { padding: 10px; }
+      #homePopularGrid article h3, #fastEssentialsGrid article h3, #vegGrid article h3, #superGrid article h3 { font-size: 15px; line-height: 1.45; }
+      .product-qty-label { font-size: 13px; }
+      #view-home .home-department-grid { grid-template-columns: 1fr; }
+      #view-home .home-department { min-height: 92px; }
+      #homePopularGrid, #fastEssentialsGrid, #vegGrid, #superGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #fastBundlesGrid { grid-template-columns: 1fr; }
+      header nav { display: none !important; }
+    }
+    @media (min-width: 721px) {
+      header nav { display: flex; align-items: center; gap: 4px; }
+      #fastBundlesGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #homePopularGrid, #fastEssentialsGrid, #vegGrid, #superGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Google Play / App Banner -->
+  <div id="playBanner" class="bg-slate-900 text-white px-4 py-2 text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-brand-600 shrink-0">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+        </span>
+        <p class="truncate font-semibold">تطبيق <span class="text-brand-200">اطلب على السريع</span> — تجربة سريعة وسهلة على الموبايل وقريباً على جوجل بلاي</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openInstallBtn" type="button" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-3 py-1.5 rounded-full text-xs transition whitespace-nowrap">
+          تثبيت التطبيق
+        </button>
+        <button id="dismissPlayBanner" type="button" aria-label="إغلاق الشريط" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button type="button" data-nav="home" class="flex items-center gap-2.5 text-right group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-md shadow-brand-600/20 group-hover:scale-105 transition">
+          <span aria-hidden="true" class="brand-zap">⚡</span>
+        </div>
+        <div>
+          <div class="font-black text-base sm:text-xl leading-none text-slate-900">اطلب على السريع</div>
+          <div class="text-[11px] sm:text-xs font-semibold text-brand-700 mt-0.5">خضار طازج وسوبر ماركت</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-2xl" aria-label="التنقل الرئيسي">
+        <button type="button" data-nav="home" class="desk-nav-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap">الرئيسية</button>
+        <button type="button" data-nav="fast" class="desk-nav-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap">⚡ على السريع</button>
+        <button type="button" data-nav="veg" class="desk-nav-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap">🥬 قسم الخضار</button>
+        <button type="button" data-nav="super" class="desk-nav-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap">🛒 السوبر ماركت</button>
+        <button type="button" data-nav="ai" class="desk-nav-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap">✨ المساعد الذكي</button>
+      </nav>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button type="button" data-nav="cart" class="relative flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-brand-600/20">
+          <i data-lucide="shopping-basket" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span class="hidden sm:inline">السلة</span>
+          <span id="headerCartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-white text-brand-700 text-xs font-black">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 pb-28 md:pb-12">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="app-view fade-in space-y-6">
+      <!-- Bold, simple home entry -->
+      <div class="home-hero relative overflow-hidden rounded-3xl p-5 sm:p-8 text-white">
+        <div class="relative z-10 max-w-2xl space-y-4">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-extrabold text-lime-200">
+            <span class="h-2 w-2 rounded-full bg-lime-300"></span> تسوق البيت بطريقتك
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black leading-tight">ناقصك حاجة؟<br /><span class="text-lime-300">خلّص طلبك بسهولة.</span></h1>
+          <p class="text-sm sm:text-base text-emerald-50 font-semibold leading-relaxed max-w-xl">خضار طازة، أساسيات البيت، وسوبر ماركت. اختار اللي محتاجه وخلي الباقي علينا.</p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button type="button" data-nav="fast" class="home-cta-primary min-h-12 inline-flex items-center gap-2 rounded-xl px-5 py-3 font-black text-sm"><i data-lucide="zap" class="w-4 h-4"></i> اطلب الأساسيات</button>
+            <button type="button" data-nav="super" class="home-cta-secondary min-h-12 inline-flex items-center gap-2 rounded-xl px-5 py-3 font-bold text-sm">تسوّق كل المنتجات <i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div class="home-hero-mark" aria-hidden="true"><span>🛍️</span></div>
+      </div>
+
+      <section aria-labelledby="homeDepartmentsHeading" class="space-y-3">
+        <div class="flex items-end justify-between gap-3">
+          <div><p class="text-xs font-black uppercase tracking-wider text-brand-700">اختار وابدأ</p><h2 id="homeDepartmentsHeading" class="text-xl sm:text-2xl font-black text-slate-900">هتجيب إيه النهارده؟</h2></div>
+          <span class="hidden sm:inline text-sm font-semibold text-slate-500">3 طرق سهلة للتسوق</span>
+        </div>
+        <div class="home-department-grid">
+          <button type="button" data-nav="fast" class="home-department home-department-fast text-right">
+            <span class="home-department-icon">⚡</span><span class="home-department-copy"><strong>على السريع</strong><small>أساسياتك اليومية وباقات جاهزة</small></span><span class="home-department-arrow">←</span>
+          </button>
+          <button type="button" data-nav="veg" class="home-department home-department-veg text-right">
+            <span class="home-department-icon">🥬</span><span class="home-department-copy"><strong>خضار وفاكهة</strong><small>اختيارات طازة كل يوم</small></span><span class="home-department-arrow">←</span>
+          </button>
+          <button type="button" data-nav="super" class="home-department home-department-super text-right">
+            <span class="home-department-icon">🛒</span><span class="home-department-copy"><strong>السوبر ماركت</strong><small>كل احتياجات البيت في مكان واحد</small></span><span class="home-department-arrow">←</span>
+          </button>
+        </div>
+      </section>
+      <!-- Smart AI Helper Promo Card -->
+      <div class="bg-gradient-to-l from-indigo-900 via-slate-900 to-brand-900 text-white rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-bold text-brand-200">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+            مساعد اطلب على السريع الذكي
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black">محتار في صنف؟ ابعت صورته أو اسألنا!</h3>
+          <p class="senior-text-lg text-sm text-slate-200 font-semibold">
+            قولي محتاج إيه أو ارفع صورة ورقة الطلبات أو المنتج، وأنا هقولك فوراً:
+            <span class="text-emerald-300 font-bold">موجود</span> ولا
+            <span class="text-rose-300 font-bold">مش موجود</span> ولا
+            <span class="text-amber-300 font-bold">لسه هيتضاف قريب</span>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button type="button" id="homeQuickAiPhoto" class="senior-btn inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-slate-950 font-extrabold px-4 py-3 rounded-2xl text-sm shadow transition">
+            <i data-lucide="camera" class="w-5 h-5"></i>
+            ارفع صورة منتج
+          </button>
+          <button type="button" data-nav="ai" class="senior-btn inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-3 rounded-2xl text-sm border border-white/20 transition">
+            افتح المحادثة
+          </button>
+        </div>
+      </div>
+
+      <!-- Trust Badges (friendly for seniors & youth) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 flex items-center gap-3 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+            <i data-lucide="credit-card" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm text-slate-900">3 طرق دفع مرنة</div>
+            <div class="text-xs text-slate-500 font-semibold">عند الاستلام • فيزا • محفظة/إنستاباي</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 flex items-center gap-3 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-market-50 text-market-600 flex items-center justify-center shrink-0">
+            <i data-lucide="type" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm text-slate-900">مناسب للموبايل</div>
+            <div class="text-xs text-slate-500 font-semibold">خط أوضح وأزرار سهلة الاستخدام</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 flex items-center gap-3 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm text-slate-900">توصيل لحد باب البيت</div>
+            <div class="text-xs text-slate-500 font-semibold">مجاني للطلبات فوق 300 ج.م</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Picks from Both Sections -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">الأكثر طلباً النهاردة</h2>
+          <div class="flex gap-2">
+            <button type="button" data-nav="veg" class="text-xs sm:text-sm font-bold text-brand-700 hover:underline">كل الخضار ←</button>
+          </div>
+        </div>
+        <div id="homePopularGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: FAST DAILY ESSENTIALS ==================== -->
+    <section id="view-fast" class="app-view hidden fade-in space-y-6">
+      <div class="relative rounded-3xl overflow-hidden shadow-md bg-gradient-to-l from-slate-900 via-brand-900 to-amber-700 text-white p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-2 max-w-xl">
+          <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 px-3 py-1 rounded-full text-xs font-black">
+            <i data-lucide="zap" class="w-3.5 h-3.5 fill-slate-950"></i>
+            قسم منفصل • طلبات يومية سريعة
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black">⚡ قسم على السريع</h1>
+          <p class="senior-text-lg text-xs sm:text-sm text-amber-50 font-semibold">
+            جمّعنا لك الحاجات اللي بتطلبها كل يوم وباقات جاهزة عشان تخلص طلبك في ثواني!
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-nav="veg" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-2xl transition">🥬 الخضار</button>
+          <button type="button" data-nav="super" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-2xl transition">🛒 السوبر ماركت</button>
+        </div>
+      </div>
+
+      <!-- Ready Daily Bundles -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">باقات يومية جاهزة (أضف الكل بضغطة)</h2>
+          <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">وفر وقتك</span>
+        </div>
+        <div id="fastBundlesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Custom daily lists -->
+      <section class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 space-y-4" aria-labelledby="customListsHeading">
+        <div>
+          <h2 id="customListsHeading" class="text-lg sm:text-xl font-black text-slate-900">قوايمي اليومية</h2>
+          <p class="text-sm font-semibold text-slate-600 mt-1">اعمل قائمة بالاسم اللي تحبه، زي قهوة أو طلبات البيت، وحط فيها أصنافك.</p>
+        </div>
+        <form id="fastListCreateForm" class="flex flex-col sm:flex-row gap-2">
+          <label for="fastListName" class="sr-only">اسم القائمة الجديدة</label>
+          <input id="fastListName" maxlength="40" required placeholder="اكتب اسم القائمة" class="min-h-12 flex-1 rounded-xl border border-slate-300 px-4 font-bold text-base focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <button class="senior-btn min-h-12 rounded-xl bg-brand-600 px-5 py-2.5 text-white font-black" type="submit">+ اعمل قائمة</button>
+        </form>
+        <div id="fastListsTabs" class="flex gap-2 overflow-x-auto no-scrollbar" aria-label="قوائمك اليومية"></div>
+        <div id="fastListContent" class="space-y-4"></div>
+      </section>
+      <!-- Daily Essentials Products -->
+      <div class="space-y-3">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">أساسيات البيت اليومية</h2>
+        <div id="fastEssentialsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: VEGETABLES SECTION ==================== -->
+    <section id="view-veg" class="app-view hidden fade-in space-y-5">
+      <div class="relative rounded-3xl overflow-hidden shadow-md bg-brand-900 text-white min-h-[150px] sm:min-h-[180px] flex items-end">
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-900/45 to-transparent"></div>
+        <div class="relative z-10 p-5 w-full flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="inline-block bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold mb-1.5">قسم منفصل • طازة يومياً</span>
+            <h1 class="text-2xl sm:text-3xl font-black">🥬 قسم الخضار والفاكهة</h1>
+            <p class="text-xs sm:text-sm text-brand-100 font-semibold mt-1">مختارين لك أحسن فرز أول بالوزن والربطة</p>
+          </div>
+          <button type="button" data-nav="super" class="bg-white text-market-700 hover:bg-market-50 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-2xl shadow transition flex items-center gap-1.5">
+            🛒 روح لقسم السوبر ماركت
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Subcategory Pills -->
+      <div class="space-y-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="vegSearch" type="search" placeholder="دوّر في الخضار والفاكهة (مثال: طماطم، بطاطس، موز...)" class="senior-text-lg w-full bg-white border border-slate-200 rounded-2xl pr-11 pl-4 py-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm" />
+        </div>
+        <div id="vegSubcats" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Vegetables Products Grid -->
+      <div id="vegGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW: SUPERMARKET SECTION ==================== -->
+    <section id="view-super" class="app-view hidden fade-in space-y-5">
+      <div class="relative rounded-3xl overflow-hidden shadow-md bg-orange-900 text-white min-h-[150px] sm:min-h-[180px] flex items-end">
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-orange-950/90 via-orange-900/45 to-transparent"></div>
+        <div class="relative z-10 p-5 w-full flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="inline-block bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold mb-1.5">قسم منفصل • تموين وبيت</span>
+            <h1 class="text-2xl sm:text-3xl font-black">🛒 قسم السوبر ماركت</h1>
+            <p class="text-xs sm:text-sm text-orange-100 font-semibold mt-1">كل أساسيات المطبخ، الألبان، المخبوزات، والمنظفات</p>
+          </div>
+          <button type="button" data-nav="veg" class="bg-white text-brand-700 hover:bg-brand-50 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-2xl shadow transition flex items-center gap-1.5">
+            🥬 روح لقسم الخضار
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Subcategory Pills -->
+      <div class="space-y-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="superSearch" type="search" placeholder="دوّر في السوبر ماركت (مثال: لبن، رز، سكر، زيت...)" class="senior-text-lg w-full bg-white border border-slate-200 rounded-2xl pr-11 pl-4 py-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-market-500 shadow-sm" />
+        </div>
+        <div id="superSubcats" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Supermarket Products Grid -->
+      <div id="superGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW: AI ASSISTANT ==================== -->
+    <section id="view-ai" class="app-view hidden fade-in">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden flex flex-col h-[calc(100vh-205px)] min-h-[520px] max-h-[760px]">
+        <!-- AI Header -->
+        <div class="bg-gradient-to-l from-slate-900 to-brand-900 text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-brand-500 text-slate-950 flex items-center justify-center shadow shrink-0">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h1 class="font-black text-base sm:text-lg leading-tight">مساعد «اطلب على السريع» الذكي</h1>
+              <p class="text-xs text-brand-200 font-semibold flex items-center gap-1.5 mt-0.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                جاهز يرد عليك ويفحص أي صورة فوراً
+              </p>
+            </div>
+          </div>
+          <button id="clearChatBtn" type="button" class="text-xs font-bold bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl transition">
+            محادثة جديدة
+          </button>
+        </div>
+
+        <!-- Status Legend -->
+        <div class="bg-slate-50 border-b border-slate-200 px-4 py-2 flex items-center gap-3 overflow-x-auto no-scrollbar text-xs font-bold">
+          <span class="text-slate-500 shrink-0">بيوضحلك الحالة:</span>
+          <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full shrink-0">● موجود الآن</span>
+          <span class="inline-flex items-center gap-1 bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full shrink-0">● مش موجود حالياً</span>
+          <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full shrink-0">● لسه هيتضاف قريب</span>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="aiMessages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#f8faf8]"></div>
+
+        <!-- Quick Prompts & Demo Photo Scans -->
+        <div class="px-3 sm:px-4 pt-2 pb-1 bg-white border-t border-slate-100 flex gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-demo-photo="طماطم" class="shrink-0 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full border border-emerald-200 transition">📸 جرّب صورة طماطم</button>
+          <button type="button" data-demo-photo="أفوكادو" class="shrink-0 text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 px-3 py-1.5 rounded-full border border-rose-200 transition">📸 جرّب صورة أفوكادو</button>
+          <button type="button" data-demo-photo="فراولة" class="shrink-0 text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full border border-amber-200 transition">📸 جرّب صورة فراولة</button>
+          <button type="button" data-ai-prompt="موجود طماطم ولبن؟" class="ai-chip shrink-0 text-xs font-bold bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 transition">موجود طماطم ولبن؟</button>
+          <button type="button" data-ai-prompt="في أفوكادو؟" class="ai-chip shrink-0 text-xs font-bold bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 transition">في أفوكادو؟</button>
+          <button type="button" data-ai-prompt="في فراولة؟" class="ai-chip shrink-0 text-xs font-bold bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 transition">في فراولة؟</button>
+          <button type="button" data-ai-prompt="عايز طلبات غداء بـ 150 جنيه" class="ai-chip shrink-0 text-xs font-bold bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 transition">اقتراح غداء بـ 150 ج.م</button>
+          <button type="button" data-ai-prompt="إيه طرق الدفع؟" class="ai-chip shrink-0 text-xs font-bold bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200 transition">إيه طرق الدفع؟</button>
+        </div>
+
+        <!-- Attached Image Preview Bar -->
+        <div id="aiImagePreviewBar" class="hidden px-4 py-2 bg-brand-50 border-t border-brand-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="aiImageThumb" src="" alt="معاينة الصورة المرفقة" class="w-12 h-12 rounded-xl object-cover border border-brand-300" />
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-brand-900 truncate" id="aiImageName">صورة مرفقة</div>
+              <div class="text-[11px] font-semibold text-brand-700">اكتب سؤالك أو ابعت الصورة مباشرة للفحص</div>
+            </div>
+          </div>
+          <button id="removeAiImageBtn" type="button" class="text-rose-600 hover:bg-rose-100 p-1.5 rounded-xl transition" aria-label="إزالة الصورة">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Input Form -->
+        <form id="aiForm" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2">
+          <input id="aiFileInput" type="file" accept="image/*" class="hidden" />
+          <button id="aiAttachBtn" type="button" class="shrink-0 h-11 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 flex items-center justify-center gap-1.5 font-extrabold text-xs transition" title="أضف صورة منتج واسأل موجود ولا لأ">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">صورة منتج</span>
+          </button>
+          <input id="aiInput" type="text" placeholder="اكتب اسم الصنف أو اسأل عن أي حاجة..." class="senior-text-lg flex-1 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <button type="submit" class="shrink-0 h-11 px-4 sm:px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm flex items-center gap-1.5 shadow transition">
+            <span>إرسال</span>
+            <i data-lucide="send" class="w-4 h-4 rotate-180"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CART & CHECKOUT ==================== -->
+    <section id="view-cart" class="app-view hidden fade-in space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900">🛍️ سلة الطلبات</h1>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-0.5">مرتبة حسب القسم، مع 3 طرق دفع سهلة وآمنة</p>
+        </div>
+        <button id="clearCartBtn" type="button" class="hidden text-xs sm:text-sm font-bold text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl transition">
+          تفريغ السلة
+        </button>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="emptyCartState" class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 text-center shadow-sm space-y-4">
+        <div class="w-20 h-20 rounded-3xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+          <i data-lucide="shopping-basket" class="w-10 h-10"></i>
+        </div>
+        <h2 class="text-xl font-black text-slate-900">سلتك لسه فاضية</h2>
+        <p class="senior-text-lg text-sm text-slate-500 font-semibold max-w-md mx-auto">اختار قسم الخضار أو قسم السوبر ماركت، أو اطلب من المساعد الذكي يجهزلك حاجتك.</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" data-nav="veg" class="senior-btn bg-brand-600 hover:bg-brand-700 text-white font-bold px-5 py-3 rounded-2xl text-sm shadow transition">🥬 قسم الخضار</button>
+          <button type="button" data-nav="super" class="senior-btn bg-market-600 hover:bg-market-700 text-white font-bold px-5 py-3 rounded-2xl text-sm shadow transition">🛒 السوبر ماركت</button>
+          <button type="button" data-nav="ai" class="senior-btn bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-3 rounded-2xl text-sm shadow transition">✨ المساعد الذكي</button>
+        </div>
+      </div>
+
+      <!-- Active Cart Layout -->
+      <div id="activeCartGrid" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Items grouped by department -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Free Delivery Progress -->
+          <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-brand-900">
+              <span id="deliveryProgressText">باقي 300 ج.م للتوصيل المجاني!</span>
+              <span id="deliveryProgressPct">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-brand-100 rounded-full overflow-hidden">
+              <div id="deliveryProgressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="cartItemsContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Checkout Panel -->
+        <form id="checkoutForm" class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 shadow-md space-y-5 lg:sticky lg:top-20">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">تفاصيل التوصيل والدفع</h2>
+
+          <!-- Customer Info -->
+          <div class="space-y-3">
+            <div>
+              <label for="custName" class="block text-xs font-bold text-slate-700 mb-1">الاسم بالكامل</label>
+              <input id="custName" type="text" required placeholder="مثال: أحمد محمود" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label for="custPhone" class="block text-xs font-bold text-slate-700 mb-1">رقم الموبايل</label>
+              <input id="custPhone" type="tel" required placeholder="01xxxxxxxxx" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" dir="ltr" />
+            </div>
+            <div>
+              <label for="custAddress" class="block text-xs font-bold text-slate-700 mb-1">العنوان بالتفصيل</label>
+              <input id="custAddress" type="text" required placeholder="الشارع، رقم العمارة، الدور، علامة مميزة" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label for="custNotes" class="block text-xs font-bold text-slate-700 mb-1">ملاحظات للمندوب (اختياري)</label>
+              <input id="custNotes" type="text" placeholder="مثال: طماطم جامدة، اتصل قبل الوصول" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+          </div>
+
+          <!-- 3 PAYMENT METHODS -->
+          <div class="space-y-2.5">
+            <div class="text-sm font-black text-slate-900">اختار طريقة الدفع (3 طرق)</div>
+
+            <label class="payment-option flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition border-brand-600 bg-brand-50/50" data-pay="cash">
+              <input type="radio" name="paymentMethod" value="cash" checked class="mt-1 accent-brand-600 w-4 h-4" />
+              <div class="flex-1">
+                <div class="font-extrabold text-sm text-slate-900 flex items-center gap-2">💵 الدفع عند الاستلام (كاش)</div>
+                <div class="text-xs text-slate-600 font-semibold mt-0.5">ادفع للمندوب لما يوصلك الطلب وتتأكد منه</div>
+              </div>
+            </label>
+
+            <label class="payment-option flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition border-slate-200 hover:border-slate-300" data-pay="card">
+              <input type="radio" name="paymentMethod" value="card" class="mt-1 accent-brand-600 w-4 h-4" />
+              <div class="flex-1">
+                <div class="font-extrabold text-sm text-slate-900 flex items-center gap-2">💳 فيزا / ماستركارد</div>
+                <div class="text-xs text-slate-600 font-semibold mt-0.5">دفع إلكتروني سريع وآمن ببطاقة البنك</div>
+              </div>
+            </label>
+            <div id="cardDetailsBox" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
+              <input id="cardNumber" type="text" maxlength="19" placeholder="رقم البطاقة (16 رقم)" dir="ltr" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="cardExpiry" type="text" maxlength="5" placeholder="MM/YY" dir="ltr" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold" />
+                <input id="cardCvv" type="text" maxlength="4" placeholder="CVV" dir="ltr" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold" />
+              </div>
+              <p class="text-[11px] font-semibold text-slate-500">محاكاة آمنة للعرض — لا يتم خصم أي مبلغ حقيقي.</p>
+            </div>
+
+            <label class="payment-option flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition border-slate-200 hover:border-slate-300" data-pay="wallet">
+              <input type="radio" name="paymentMethod" value="wallet" class="mt-1 accent-brand-600 w-4 h-4" />
+              <div class="flex-1">
+                <div class="font-extrabold text-sm text-slate-900 flex items-center gap-2">📱 محفظة إلكترونية / إنستاباي</div>
+                <div class="text-xs text-slate-600 font-semibold mt-0.5">فودافون كاش • أورنج • اتصالات • InstaPay</div>
+              </div>
+            </label>
+            <div id="walletDetailsBox" class="hidden bg-purple-50/70 border border-purple-200 rounded-2xl p-3 space-y-2">
+              <div class="text-xs font-extrabold text-purple-900">حوّل على رقم المتجر: <span dir="ltr" class="underline">0100-000-0000</span> أو <span dir="ltr">otlob@instapay</span></div>
+              <input id="walletRef" type="text" placeholder="رقم الموبايل المحوّل منه أو رقم العملية" class="w-full bg-white border border-purple-200 rounded-xl px-3 py-2 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <!-- Totals -->
+          <div class="border-t border-slate-200 pt-4 space-y-2 text-sm">
+            <div class="flex justify-between font-semibold text-slate-600">
+              <span>إجمالي المنتجات</span>
+              <span id="summarySubtotal">0 ج.م</span>
+            </div>
+            <div class="flex justify-between font-semibold text-slate-600">
+              <span>رسوم التوصيل</span>
+              <span id="summaryDelivery">20 ج.م</span>
+            </div>
+            <div class="flex justify-between font-black text-lg text-slate-900 pt-2 border-t border-slate-100">
+              <span>الإجمالي النهائي</span>
+              <span id="summaryTotal" class="text-brand-700">0 ج.م</span>
+            </div>
+          </div>
+
+          <button type="submit" class="senior-btn w-full bg-brand-600 hover:bg-brand-700 text-white font-black py-3.5 rounded-2xl text-base shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            تأكيد الطلب الآن
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating AI Button (Mobile/Desktop when not inside AI view) -->
+  <button id="fabAiBtn" type="button" data-nav="ai" class="fixed left-4 bottom-20 md:bottom-6 z-30 bg-slate-900 hover:bg-brand-700 text-white px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full shadow-xl flex items-center gap-1.5 sm:gap-2 font-extrabold text-xs sm:text-sm transition border border-white/15">
+    <i data-lucide="sparkles" class="w-4 h-4 text-brand-200"></i>
+    <span>اسأل المساعد الذكي</span>
+  </button>
+
+  <!-- Mobile Sticky Mini Cart Bar -->
+  <div id="miniCartBar" class="hidden md:hidden fixed bottom-[68px] inset-x-3 z-30">
+    <button type="button" data-nav="cart" class="w-full bg-brand-700 hover:bg-brand-800 text-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center justify-between gap-3 transition">
+      <div class="flex items-center gap-2 font-extrabold text-sm">
+        <span id="miniCartCount" class="bg-white text-brand-800 min-w-[24px] h-6 px-1.5 rounded-full text-xs font-black inline-flex items-center justify-center">0</span>
+        <span>عرض السلة وإتمام الطلب</span>
+      </div>
+      <span id="miniCartTotal" class="font-black text-sm">0 ج.م</span>
+    </button>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (App / Google Play style) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-nav border-t border-slate-200 safe-bottom shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" aria-label="شريط التنقل السفلي">
+    <div class="grid grid-cols-6 h-16">
+      <button type="button" data-nav="home" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" data-nav="fast" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+        <span>السريع</span>
+      </button>
+      <button type="button" data-nav="veg" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
+        <i data-lucide="carrot" class="w-5 h-5"></i>
+        <span>الخضار</span>
+      </button>
+      <button type="button" data-nav="super" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
+        <i data-lucide="store" class="w-5 h-5"></i>
+        <span>السوبر</span>
+      </button>
+      <button type="button" data-nav="ai" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span>المساعد</span>
+      </button>
+      <button type="button" data-nav="cart" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition">
+        <span class="relative inline-flex">
+          <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+          <span id="mobCartBadge" class="absolute -top-1.5 -left-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-black flex items-center justify-center hidden shadow-sm">0</span>
+        </span>
+        <span>السلة</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Order Success Modal -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in text-center">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+        <i data-lucide="check" class="w-9 h-9"></i>
+      </div>
+      <h2 class="text-2xl font-black text-slate-900">طلبك وصلنا بنجاح! 🎉</h2>
+      <p class="text-sm font-semibold text-slate-600">شكراً لتعاملك مع <span class="font-extrabold text-brand-700">اطلب على السريع</span>. المندوب هيوصلك خلال 30-45 دقيقة.</p>
+      <div id="orderModalDetails" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-right text-sm space-y-1.5"></div>
+      <button id="closeOrderModalBtn" type="button" class="senior-btn w-full bg-brand-600 hover:bg-brand-700 text-white font-extrabold py-3 rounded-2xl text-sm transition">
+        رجوع للرئيسية
+      </button>
+    </div>
+  </div>
+
+  <!-- Install App Info Modal -->
+  <div id="installModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-black text-slate-900">📱 ثبّت تطبيق اطلب على السريع</h2>
+        <button id="closeInstallModalBtn" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-sm font-semibold text-slate-600 leading-relaxed">
+        الموقع مصمم بنفس تجربة تطبيق الموبايل وجاهز لإضافته على شاشتك الرئيسية بضغطة واحدة لحد ما ينزل على متجر Google Play:
+      </p>
+      <ol class="space-y-2.5 text-sm font-semibold text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <li>1. افتح الموقع من متصفح <strong>Chrome</strong> على تليفونك.</li>
+        <li>2. اضغط على الثلاث نقط <strong>(⋮)</strong> أعلى الشاشة.</li>
+        <li>3. اختار <strong>«إضافة إلى الشاشة الرئيسية»</strong> وهيظهرلك كأنه تطبيق.</li>
+      </ol>
+      <button id="okInstallModalBtn" type="button" class="senior-btn w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-2xl text-sm">
+        تمام، فهمت
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="hidden fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full text-sm font-bold shadow-xl whitespace-nowrap toast-enter"></div>
+
+  <script>
+    // ==================== DATA CATALOG ====================
+    const PRODUCTS = [
+      // VEGETABLES & PRODUCE (available)
+      { id: 'v1', name: 'طماطم بلدي طازة', dept: 'veg', subcat: 'خضار طازج', price: 22, unit: 'كيلو', icon: '🍅', status: 'available', keywords: ['طماطم', 'قوتة', 'tomato', 'بندورة'], popular: true },
+      { id: 'v2', name: 'بطاطس تحمير ممتازة', dept: 'veg', subcat: 'خضار طازج', price: 20, unit: 'كيلو', icon: '🥔', status: 'available', keywords: ['بطاطس', 'potato'], popular: true },
+      { id: 'v3', name: 'خيار صوبة مقرمش', dept: 'veg', subcat: 'خضار طازج', price: 28, unit: 'كيلو', icon: '🥒', status: 'available', keywords: ['خيار', 'cucumber'] },
+      { id: 'v4', name: 'بصل أحمر بلدي', dept: 'veg', subcat: 'خضار طازج', price: 18, unit: 'كيلو', icon: '🧅', status: 'available', keywords: ['بصل', 'onion'] },
+      { id: 'v5', name: 'فلفل ألوان طازج', dept: 'veg', subcat: 'خضار طازج', price: 65, unit: 'كيلو', icon: '🫑', status: 'available', keywords: ['فلفل', 'ألوان', 'pepper'] },
+      { id: 'v6', name: 'ليمون بلدي أصفر', dept: 'veg', subcat: 'خضار طازج', price: 45, unit: 'كيلو', icon: '🍋', status: 'available', keywords: ['ليمون', 'lemon'] },
+      { id: 'v7', name: 'جزر مسكر بلدي', dept: 'veg', subcat: 'خضار طازج', price: 24, unit: 'كيلو', icon: '🥕', status: 'available', keywords: ['جزر', 'carrot'] },
+      { id: 'v8', name: 'كوسة طازجة للطبخ', dept: 'veg', subcat: 'خضار طازج', price: 30, unit: 'كيلو', icon: '🥬', status: 'available', keywords: ['كوسة'] },
+      { id: 'v9', name: 'تفاح أحمر مستورد', dept: 'veg', subcat: 'فاكهة', price: 85, unit: 'كيلو', icon: '🍎', status: 'available', keywords: ['تفاح', 'apple'], popular: true },
+      { id: 'v10', name: 'موز بلدي طازج', dept: 'veg', subcat: 'فاكهة', price: 32, unit: 'كيلو', icon: '🍌', status: 'available', keywords: ['موز', 'banana'] },
+      { id: 'v11', name: 'برتقال بسرة حلو', dept: 'veg', subcat: 'فاكهة', price: 25, unit: 'كيلو', icon: '🍊', status: 'available', keywords: ['برتقال', 'orange'] },
+      { id: 'v12', name: 'جرجير ونعناع وبقدونس', dept: 'veg', subcat: 'ورقيات', price: 10, unit: 'ربطتين', icon: '🌿', status: 'available', keywords: ['جرجير', 'نعناع', 'بقدونس', 'خضرة', 'شبت', 'كزبرة'] },
+
+      // SUPERMARKET (available)
+      { id: 's1', name: 'حليب كامل الدسم 1 لتر', dept: 'super', subcat: 'ألبان وأجبان', price: 44, unit: 'عبوة', icon: '🥛', status: 'available', keywords: ['لبن', 'حليب', 'milk'], popular: true },
+      { id: 's2', name: 'جبنة بيضاء فيتا 500جم', dept: 'super', subcat: 'ألبان وأجبان', price: 48, unit: 'علبة', icon: '🧀', status: 'available', keywords: ['جبنة', 'فيتا', 'cheese'] },
+      { id: 's3', name: 'بيض أحمر كرتونة 30 بيضة', dept: 'super', subcat: 'ألبان وأجبان', price: 165, unit: 'كرتونة', icon: '🥚', status: 'available', keywords: ['بيض', 'egg', 'كرتونة'] },
+      { id: 's4', name: 'أرز مصري ممتاز 1 كيلو', dept: 'super', subcat: 'بقالة وتموين', price: 36, unit: 'كيس', icon: '🍚', status: 'available', keywords: ['رز', 'أرز', 'rice'], popular: true },
+      { id: 's5', name: 'مكرونة قلم 400جم', dept: 'super', subcat: 'بقالة وتموين', price: 16, unit: 'كيس', icon: '🍝', status: 'available', keywords: ['مكرونة', 'باستا', 'pasta'], popular: true },
+      { id: 's6', name: 'زيت طبخ نباتي 1 لتر', dept: 'super', subcat: 'بقالة وتموين', price: 82, unit: 'زجاجة', icon: '🫗', status: 'available', keywords: ['زيت', 'oil'] },
+      { id: 's7', name: 'سكر أبيض ناعم 1 كيلو', dept: 'super', subcat: 'بقالة وتموين', price: 34, unit: 'كيس', icon: '🧂', status: 'available', keywords: ['سكر', 'sugar'] },
+      { id: 's8', name: 'شاي أسود ناعم 250جم', dept: 'super', subcat: 'مشروبات', price: 58, unit: 'عبوة', icon: '🍵', status: 'available', keywords: ['شاي', 'tea'] },
+      { id: 's9', name: 'قهوة تركي سادة 200جم', dept: 'super', subcat: 'مشروبات', price: 110, unit: 'عبوة', icon: '☕', status: 'available', keywords: ['قهوة', 'بن', 'coffee'] },
+      { id: 's10', name: 'خبز توست أبيض طازج', dept: 'super', subcat: 'مخبوزات', price: 32, unit: 'كيس', icon: '🍞', status: 'available', keywords: ['عيش', 'خبز', 'توست', 'bread'], popular: true },
+      { id: 's11', name: 'عسل نحل طبيعي 500جم', dept: 'super', subcat: 'مخبوزات', price: 145, unit: 'برطمان', icon: '🍯', status: 'available', keywords: ['عسل', 'honey'] },
+      { id: 's12', name: 'سائل غسيل أطباق ليمون', dept: 'super', subcat: 'منظفات', price: 42, unit: 'عبوة 1 لتر', icon: '🧴', status: 'available', keywords: ['صابون', 'منظف', 'أطباق', 'بريل', 'فيبا'] },
+
+      // OUT OF STOCK (for AI assistant detection)
+      { id: 'o1', name: 'أفوكادو مستورد', dept: 'veg', subcat: 'فاكهة', price: 0, unit: 'كيلو', icon: '🥑', status: 'unavailable', altId: 'v10', keywords: ['أفوكادو', 'افوكادو', 'avocado'] },
+      { id: 'o2', name: 'زيت زيتون بكر إيطالي', dept: 'super', subcat: 'بقالة وتموين', price: 0, unit: 'زجاجة', icon: '🫒', status: 'unavailable', altId: 's6', keywords: ['زيت زيتون', 'زيتون بكر', 'olive oil'] },
+      { id: 'o3', name: 'سلمون مدخن نرويجي', dept: 'super', subcat: 'بقالة وتموين', price: 0, unit: 'عبوة', icon: '🐟', status: 'unavailable', altId: null, keywords: ['سلمون', 'salmon', 'سمك'] },
+      { id: 'o4', name: 'لبن لوز بدون سكر', dept: 'super', subcat: 'مشروبات', price: 0, unit: 'لتر', icon: '🥛', status: 'unavailable', altId: 's1', keywords: ['لبن لوز', 'حليب لوز', 'almond milk'] },
+
+      // COMING SOON (for AI assistant detection)
+      { id: 'c1', name: 'فراولة فريش موسمية', dept: 'veg', subcat: 'فاكهة', price: 0, unit: 'كيلو', icon: '🍓', status: 'coming_soon', eta: 'خلال يومين إن شاء الله', keywords: ['فراولة', 'strawberry'] },
+      { id: 'c2', name: 'قسم اللحوم والدواجن الطازجة', dept: 'super', subcat: 'لحوم', price: 0, unit: 'كيلو', icon: '🍗', status: 'coming_soon', eta: 'خلال الأسبوع الجاي', keywords: ['لحمة', 'لحم', 'فراخ', 'دجاج', 'بانيه', 'كفتة', 'chicken', 'meat'] },
+      { id: 'c3', name: 'جبنة شيدر مستوردة', dept: 'super', subcat: 'ألبان وأجبان', price: 0, unit: 'ربع كيلو', icon: '🧀', status: 'coming_soon', eta: 'يوم السبت القادم', keywords: ['شيدر', 'cheddar'] },
+      { id: 'c4', name: 'منظف غسالات أوتوماتيك 3 كيلو', dept: 'super', subcat: 'منظفات', price: 0, unit: 'عبوة', icon: '🧺', status: 'coming_soon', eta: 'الأسبوع القادم', keywords: ['مسحوق', 'غسيل', 'أوتوماتيك', 'برسيل', 'أريال', 'detergent'] },
+      { id: 'c5', name: 'عصائر طبيعية فريش يومية', dept: 'veg', subcat: 'مشروبات', price: 0, unit: 'زجاجة', icon: '🧃', status: 'coming_soon', eta: 'قريباً جداً', keywords: ['عصير', 'عصائر', 'juice'] },
+    ];
+
+    const FAST_BUNDLES = [
+      { id: 'b1', title: 'باقة الفطار اليومية', desc: 'حليب + جبنة فيتا + بيض + خبز توست', icon: '🍳', itemIds: ['s1', 's2', 's3', 's10'], color: 'from-amber-50 to-orange-50 border-amber-200' },
+      { id: 'b2', title: 'باقة الخضار والسلطة', desc: 'طماطم + خيار + بصل + ليمون + جرجير', icon: '🥗', itemIds: ['v1', 'v3', 'v4', 'v6', 'v12'], color: 'from-emerald-50 to-brand-50 border-emerald-200' },
+      { id: 'b3', title: 'باقة المشروبات والضيافة', desc: 'شاي ناعم + قهوة تركي + سكر', icon: '☕', itemIds: ['s8', 's9', 's7'], color: 'from-sky-50 to-indigo-50 border-sky-200' },
+    ];
+    const DAILY_ESSENTIAL_IDS = ['s10', 's1', 's3', 's2', 'v1', 'v2', 'v3', 's7', 's8', 's4', 's6', 'v10'];
+
+    const FREE_DELIVERY_THRESHOLD = 300;
+    const DELIVERY_FEE = 20;
+
+    // ==================== STATE ====================
+    let state = {
+      view: 'home',
+      cart: {}, // { productId: qty }
+      notified: new Set(),
+      vegSubcat: 'الكل',
+      superSubcat: 'الكل',
+      vegQuery: '',
+      superQuery: '',
+      seniorMode: false,
+      attachedImage: null, // { dataUrl, name }
+      fastLists: [],
+      activeFastListId: null,
+      fastListDept: 'super',
+      fastListSubcat: 'الكل',
+      chatMessages: [
+        {
+          role: 'ai',
+          text: 'أهلاً بيك في «اطلب على السريع»! 👋\nأنا مساعدك الذكي.. تقدر تسألني عن أي صنف أو ترفع صورة لورقة الطلبات أو المنتج، وأنا هقولك فوراً هل هو موجود ولا مش موجود ولا لسه هيتضاف قريب.',
+          items: []
+        }
+      ]
+    };
+
+    try {
+      const savedCart = localStorage.getItem('otlob_cart');
+      if (savedCart) state.cart = JSON.parse(savedCart);
+      const savedFastLists = localStorage.getItem('otlob_fast_lists');
+      if (savedFastLists) state.fastLists = JSON.parse(savedFastLists);
+      if (state.fastLists.length) state.activeFastListId = state.fastLists[0].id;
+    } catch (e) {}
+
+    function persistCart() {
+      try {
+        localStorage.setItem('otlob_cart', JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function getProduct(id) {
+      return PRODUCTS.find(p => p.id === id);
+    }
+
+    function getAvailableProducts(dept) {
+      return PRODUCTS.filter(p => p.dept === dept && p.status === 'available');
+    }
+
+    // ==================== UI HELPERS ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigate(view) {
+      state.view = view;
+      document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop nav styling
+      document.querySelectorAll('.desk-nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.className = 'desk-nav-btn px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap ' +
+          (active ? 'bg-white text-brand-700 shadow-sm' : 'text-slate-600 hover:text-slate-900');
+      });
+
+      // Update Mobile bottom nav styling
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('text-brand-700', active);
+        btn.classList.toggle('text-slate-500', !active);
+      });
+
+      // Toggle floating AI button
+      const fab = document.getElementById('fabAiBtn');
+      if (view === 'ai' || view === 'cart') {
+        fab.classList.add('hidden');
+      } else {
+        fab.classList.remove('hidden');
+      }
+
+      updateBadges();
+      if (view === 'cart') renderCart();
+      if (view === 'ai') renderChat();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      refreshIcons();
+    }
+
+    // ==================== CART ACTIONS ====================
+    function addToCart(id, amount = 1) {
+      const p = getProduct(id);
+      if (!p || p.status !== 'available') return;
+      const requested = Number(amount);
+      if (!Number.isFinite(requested) || requested < 0.01 || (!supportsFractionalQty(p) && !Number.isInteger(requested))) {
+        showToast(p.unit === 'كيلو' ? 'اكتب وزن صحيح أكبر من صفر' : 'اكتب عدد صحيح أكبر من صفر');
+        return;
+      }
+      state.cart[id] = Math.round(((state.cart[id] || 0) + requested) * 100) / 100;
+      persistCart();
+      updateAllViews();
+      showToast('تمت إضافة ' + p.name + ' للسلة ✓');
+    }
+
+    function changeQty(id, delta) {
+      const p = getProduct(id);
+      const step = p && supportsFractionalQty(p) ? 0.5 : 1;
+      const next = Math.round(((state.cart[id] || 0) + (delta * step)) * 100) / 100;
+      if (next <= 0) {
+        delete state.cart[id];
+      } else {
+        state.cart[id] = next;
+      }
+      persistCart();
+      updateAllViews();
+    }
+
+    function setCartQty(id, amount) {
+      const p = getProduct(id);
+      if (!p) return false;
+      const requested = Number(amount);
+      if (!Number.isFinite(requested) || requested < 0.01 || (!supportsFractionalQty(p) && !Number.isInteger(requested))) return false;
+      state.cart[id] = supportsFractionalQty(p) ? Math.round(requested * 100) / 100 : requested;
+      persistCart();
+      updateAllViews();
+      return true;
+    }
+
+    function getCartStats() {
+      let count = 0;
+      let subtotal = 0;
+      Object.entries(state.cart).forEach(([id, qty]) => {
+        const p = getProduct(id);
+        if (p) {
+          count += 1;
+          subtotal += p.price * qty;
+        }
+      });
+      const delivery = subtotal === 0 ? 0 : (subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE);
+      return { count, subtotal, delivery, total: subtotal + delivery };
+    }
+
+    function updateBadges() {
+      const { count, total } = getCartStats();
+      document.getElementById('headerCartCount').textContent = count;
+      const mobBadge = document.getElementById('mobCartBadge');
+      mobBadge.textContent = count;
+      mobBadge.classList.toggle('hidden', count === 0);
+      const miniBar = document.getElementById('miniCartBar');
+      if (miniBar) {
+        document.getElementById('miniCartCount').textContent = count;
+        document.getElementById('miniCartTotal').textContent = formatMoney(total);
+        const showMini = count > 0 && state.view !== 'cart' && state.view !== 'ai';
+        miniBar.classList.toggle('hidden', !showMini);
+      }
+      const fab = document.getElementById('fabAiBtn');
+      if (fab) {
+        fab.classList.toggle('bottom-32', count > 0 && state.view !== 'cart' && state.view !== 'ai');
+        fab.classList.toggle('bottom-20', !(count > 0 && state.view !== 'cart' && state.view !== 'ai'));
+      }
+    }
+
+    // ==================== PRODUCT CARD RENDERER ====================
+    function supportsFractionalQty(p) {
+      return p.unit === 'كيلو' || p.unit === 'كرتونة';
+    }
+
+    function formatProductQty(p, qty) {
+      if (supportsFractionalQty(p)) {
+        const amount = Number(qty);
+        const unitName = p.unit === 'كيلو' ? 'كيلو' : 'كرتونة';
+        if (amount === 0.25) return `ربع ${unitName}`;
+        if (amount === 0.5) return `نص ${unitName}`;
+        if (amount === 0.75) return `٣/٤ ${unitName}`;
+        return `${Number.isInteger(amount) ? amount : amount.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${unitName}`;
+      }
+      return `${qty} ${p.unit}`;
+    }
+
+    function formatMoney(value) {
+      const amount = Number(value);
+      return `${Number.isInteger(amount) ? amount : amount.toFixed(2)} ج.م`;
+    }
+
+    function buildProductCard(p) {
+      const qty = state.cart[p.id] || 0;
+      const isVeg = p.dept === 'veg';
+      const isByKilo = p.unit === 'كيلو';
+      const supportsFraction = supportsFractionalQty(p);
+      const accentBg = isVeg ? 'bg-brand-50 text-brand-700' : 'bg-market-50 text-market-700';
+      const btnBg = isVeg ? 'bg-brand-600 hover:bg-brand-700' : 'bg-market-600 hover:bg-market-700';
+      const borderHover = isVeg ? 'hover:border-brand-300' : 'hover:border-market-300';
+      const amountSelector = `
+        <label class="product-qty-label block mb-2 font-extrabold">الكمية المطلوبة بـ ${p.unit}
+          <input data-product-qty="${p.id}" type="number" inputmode="${supportsFraction ? 'decimal' : 'numeric'}" min="${supportsFraction ? '0.01' : '1'}" step="${supportsFraction ? '0.01' : '1'}" value="1" aria-label="الكمية المطلوبة بـ ${p.unit} من ${p.name}" class="product-quantity-input mt-1 w-full rounded-xl px-3 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </label>`;
+      const cartStatus = qty > 0 ? `<div class="product-in-cart rounded-lg px-2.5 py-1.5 mb-2 text-xs font-extrabold">في السلة: ${formatProductQty(p, qty)}</div>` : '';
+      const actionHtml = `${amountSelector}${cartStatus}<button type="button" data-add="${p.id}" class="senior-btn mt-auto w-full ${btnBg} text-white font-extrabold text-xs sm:text-sm py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+             <i data-lucide="plus" class="w-4 h-4"></i> ${qty > 0 ? 'أضف كمية أخرى' : 'أضف للسلة'}
+           </button>`;
+
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200/90 ${borderHover} p-3 sm:p-4 shadow-sm hover:shadow-md transition flex flex-col h-full">
+          <div class="relative rounded-2xl ${accentBg} h-24 sm:h-28 flex items-center justify-center text-4xl sm:text-5xl mb-3">
+            <span>${p.icon}</span>
+            <span class="absolute top-2 right-2 text-[10px] font-extrabold bg-white/90 px-2 py-0.5 rounded-full shadow-sm">${p.subcat}</span>
+          </div>
+          <h3 class="senior-text-lg font-extrabold text-slate-900 text-sm sm:text-base leading-snug mb-1">${p.name}</h3>
+          <div class="flex items-baseline gap-1 mb-3">
+            <span class="senior-price font-black text-lg text-slate-900">${p.price}</span>
+            <span class="text-xs font-bold text-slate-500">ج.م / ${p.unit}</span>
+          </div>
+          ${actionHtml}
+        </article>
+      `;
+    }
+
+    function persistFastLists() {
+      try { localStorage.setItem('otlob_fast_lists', JSON.stringify(state.fastLists)); } catch (e) {}
+    }
+
+    function renderCustomFastLists() {
+      const tabs = document.getElementById('fastListsTabs');
+      const content = document.getElementById('fastListContent');
+      if (!tabs || !content) return;
+      tabs.innerHTML = state.fastLists.map(list => `
+        <button type="button" data-fast-list-select="${list.id}" aria-pressed="${list.id === state.activeFastListId}"
+          class="shrink-0 min-h-11 px-4 rounded-xl border font-extrabold ${list.id === state.activeFastListId ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-700 border-slate-300'}">${escapeHtml(list.name)}</button>`).join('');
+      const active = state.fastLists.find(list => list.id === state.activeFastListId);
+      if (!active) {
+        content.innerHTML = '<p class="rounded-2xl bg-slate-50 p-4 text-slate-700 font-bold">اكتب اسم أول قائمة عشان تبدأ. تقدر تعمل قوائم كتير وتضيف لكل واحدة أصنافها.</p>';
+        return;
+      }
+      const items = active.itemIds.map(getProduct).filter(Boolean);
+      const departmentProducts = PRODUCTS.filter(p => p.status === 'available' && p.dept === state.fastListDept);
+      const subcats = ['الكل', ...new Set(departmentProducts.map(p => p.subcat))];
+      if (!subcats.includes(state.fastListSubcat)) state.fastListSubcat = 'الكل';
+      const visibleProducts = state.fastListSubcat === 'الكل' ? departmentProducts : departmentProducts.filter(p => p.subcat === state.fastListSubcat);
+      content.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-black text-slate-900">${escapeHtml(active.name)} <span class="text-sm text-slate-500">(${items.length} أصناف)</span></h3>
+          <button type="button" data-fast-list-delete="${active.id}" class="min-h-11 px-3 rounded-xl border border-rose-200 text-rose-700 font-bold">حذف القائمة</button>
+        </div>
+        <p class="text-sm font-bold text-slate-700">اختار القسم والصنف من الموجودين:</p>
+        <div class="flex gap-2" aria-label="قسم الأصناف">
+          <button type="button" data-fast-list-dept="super" class="min-h-11 px-4 rounded-xl border font-extrabold ${state.fastListDept === 'super' ? 'bg-slate-900 text-white' : 'bg-white text-slate-700'}">🛒 السوبر ماركت</button>
+          <button type="button" data-fast-list-dept="veg" class="min-h-11 px-4 rounded-xl border font-extrabold ${state.fastListDept === 'veg' ? 'bg-brand-600 text-white' : 'bg-white text-slate-700'}">🥬 الخضار</button>
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar py-1">${subcats.map(sc => `<button type="button" data-fast-list-subcat="${escapeHtml(sc)}" class="shrink-0 min-h-10 px-3 rounded-full border text-sm font-bold ${sc === state.fastListSubcat ? 'bg-brand-50 border-brand-500 text-brand-800' : 'bg-white border-slate-200 text-slate-700'}">${escapeHtml(sc)}</button>`).join('')}</div>
+        <div class="max-h-80 overflow-y-auto rounded-2xl border border-slate-200 p-2"><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${visibleProducts.map(p => `<div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 p-3"><span class="font-bold text-slate-800">${p.icon} ${escapeHtml(p.name)}</span><button type="button" data-fast-list-add="${p.id}" class="min-h-11 min-w-16 px-3 rounded-lg ${active.itemIds.includes(p.id) ? 'bg-emerald-100 text-emerald-800' : 'bg-brand-600 text-white'} font-black">${active.itemIds.includes(p.id) ? 'مضاف ✓' : '+ أضف'}</button></div>`).join('')}</div></div>
+        <div class="space-y-2"><h4 class="font-black text-slate-900">أصناف القائمة</h4>${items.length ? `<div class="flex flex-wrap gap-2">${items.map(p => `<div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2"><span class="font-bold">${p.icon} ${escapeHtml(p.name)}</span><button type="button" data-fast-list-remove="${p.id}" aria-label="إزالة ${escapeHtml(p.name)}" class="min-h-10 min-w-10 rounded-lg text-rose-700 font-black">✕</button></div>`).join('')}</div>` : '<p class="rounded-xl bg-slate-50 p-3 text-slate-600 font-semibold">القائمة فاضية لسه. اختار صنف من فوق واضغط أضف.</p>'}</div>`;
+    }
+    function renderFastView() {
+      const bundlesEl = document.getElementById('fastBundlesGrid');
+      const essentialsEl = document.getElementById('fastEssentialsGrid');
+      if (!bundlesEl || !essentialsEl) return;
+
+      bundlesEl.innerHTML = FAST_BUNDLES.map(b => {
+        const items = b.itemIds.map(getProduct).filter(Boolean);
+        const total = items.reduce((a, p) => a + p.price, 0);
+        return `
+          <div class="bg-gradient-to-br ${b.color} border-2 rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-3xl">${b.icon}</span>
+                <span class="bg-white/90 text-slate-900 font-black text-xs px-3 py-1 rounded-full shadow-sm">${total} ج.م</span>
+              </div>
+              <h3 class="font-black text-lg text-slate-900">${b.title}</h3>
+              <p class="senior-text-lg text-xs sm:text-sm font-semibold text-slate-600 mt-1">${b.desc}</p>
+            </div>
+            <button type="button" data-add-bundle="${b.id}" class="senior-btn w-full bg-slate-900 hover:bg-brand-700 text-white font-extrabold text-xs sm:text-sm py-3 rounded-2xl shadow transition flex items-center justify-center gap-1.5">
+              <i data-lucide="zap" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+              أضف الباقة كاملة للسلة
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const essentials = DAILY_ESSENTIAL_IDS.map(getProduct).filter(Boolean);
+      essentialsEl.innerHTML = essentials.map(buildProductCard).join('');
+    }
+
+    function renderHomePopular() {
+      const popular = PRODUCTS.filter(p => p.popular && p.status === 'available').slice(0, 8);
+      document.getElementById('homePopularGrid').innerHTML = popular.map(buildProductCard).join('');
+    }
+
+    function renderDeptView(dept) {
+      const isVeg = dept === 'veg';
+      const all = getAvailableProducts(dept);
+      const subcats = ['الكل', ...new Set(all.map(p => p.subcat))];
+      const currentSub = isVeg ? state.vegSubcat : state.superSubcat;
+      const query = (isVeg ? state.vegQuery : state.superQuery).trim().toLowerCase();
+
+      const pillContainer = document.getElementById(isVeg ? 'vegSubcats' : 'superSubcats');
+      const activeColor = isVeg ? 'bg-brand-600 text-white border-brand-600' : 'bg-market-600 text-white border-market-600';
+      pillContainer.innerHTML = subcats.map(sc => `
+        <button type="button" data-subcat-dept="${dept}" data-subcat="${sc}"
+          class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition ${sc === currentSub ? activeColor : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+          ${sc}
+        </button>
+      `).join('');
+
+      const filtered = all.filter(p => {
+        const matchSub = currentSub === 'الكل' || p.subcat === currentSub;
+        const matchQ = !query || p.name.toLowerCase().includes(query) || p.subcat.toLowerCase().includes(query) || p.keywords.some(k => k.toLowerCase().includes(query));
+        return matchSub && matchQ;
+      });
+
+      const grid = document.getElementById(isVeg ? 'vegGrid' : 'superGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
+            <div class="text-4xl">🔍</div>
+            <p class="font-extrabold text-slate-800">ملقيناش صنف بالاسم ده في القسم</p>
+            <button type="button" data-ask-ai="${encodeURIComponent(query || 'صنف غير موجود')}" class="bg-slate-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl">
+              ✨ اسأل المساعد الذكي عنه
+            </button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map(buildProductCard).join('');
+      }
+    }
+
+    // ==================== CART RENDERER ====================
+    function renderCart() {
+      const { count, subtotal, delivery, total } = getCartStats();
+      const emptyEl = document.getElementById('emptyCartState');
+      const gridEl = document.getElementById('activeCartGrid');
+      const clearBtn = document.getElementById('clearCartBtn');
+
+      if (count === 0) {
+        emptyEl.classList.remove('hidden');
+        gridEl.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+
+      // Free delivery bar
+      const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+      document.getElementById('deliveryProgressBar').style.width = pct + '%';
+      document.getElementById('deliveryProgressPct').textContent = pct + '%';
+      document.getElementById('deliveryProgressText').textContent =
+        subtotal >= FREE_DELIVERY_THRESHOLD
+          ? 'مبروك! التوصيل بقى مجاني لطلبك 🎉'
+          : `باقي ${FREE_DELIVERY_THRESHOLD - subtotal} ج.م بس ويبقى التوصيل مجاني`;
+
+      // Group cart items by department
+      const vegItems = [];
+      const superItems = [];
+      Object.entries(state.cart).forEach(([id, qty]) => {
+        const p = getProduct(id);
+        if (!p) return;
+        if (p.dept === 'veg') vegItems.push({ p, qty });
+        else superItems.push({ p, qty });
+      });
+
+      const renderGroup = (title, items, badgeClass) => {
+        if (items.length === 0) return '';
+        return `
+          <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between ${badgeClass}">
+              <span class="font-black text-sm">${title}</span>
+              <span class="text-xs font-bold">${items.length} أصناف</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${items.map(({ p, qty }) => `
+                <div class="p-3.5 sm:p-4 flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-2xl shrink-0">${p.icon}</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-extrabold text-sm text-slate-900 truncate">${p.name}</div>
+                    <div class="text-xs font-bold text-slate-500">${p.price} ج.م × ${formatProductQty(p, qty)} = <span class="text-slate-900 font-black">${formatMoney(p.price * qty)}</span></div>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl shrink-0">
+                    <button type="button" data-qty-minus="${p.id}" class="w-8 h-8 rounded-lg bg-white font-black text-slate-800 shadow-sm">−</button>
+                    <input data-cart-qty="${p.id}" type="number" inputmode="${supportsFractionalQty(p) ? 'decimal' : 'numeric'}" min="${supportsFractionalQty(p) ? '0.01' : '1'}" step="${supportsFractionalQty(p) ? '0.01' : '1'}" value="${qty}" aria-label="${supportsFractionalQty(p) ? 'الكمية بالوزن أو الكرتونة' : `عدد ${p.unit}`} من ${p.name}" class="w-16 min-h-9 rounded-lg border border-slate-200 bg-white px-1 text-center font-black text-sm" />
+                    <button type="button" data-qty-plus="${p.id}" class="w-8 h-8 rounded-lg bg-brand-600 text-white font-black shadow-sm">+</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('cartItemsContainer').innerHTML =
+        renderGroup('🥬 من قسم الخضار والفاكهة', vegItems, 'bg-brand-50 text-brand-900') +
+        renderGroup('🛒 من قسم السوبر ماركت', superItems, 'bg-market-50 text-market-900');
+
+      document.getElementById('summarySubtotal').textContent = formatMoney(subtotal);
+      document.getElementById('summaryDelivery').textContent = delivery === 0 ? 'مجاني 🎉' : formatMoney(delivery);
+      document.getElementById('summaryTotal').textContent = formatMoney(total);
+    }
+
+    // ==================== AI ASSISTANT LOGIC ====================
+    function analyzeUserMessage(rawText, hasImage, imageName) {
+      const text = (rawText || '').trim().toLowerCase();
+
+      // Payment question
+      if (text.includes('دفع') || text.includes('فيزا') || text.includes('انستا') || text.includes('إنستا') || text.includes('كاش') || text.includes('محفظة')) {
+        return {
+          text: 'عندنا 3 طرق دفع سهلة في السلة:\n1. الدفع عند الاستلام (كاش للمندوب)\n2. بطاقة فيزا أو ماستركارد\n3. محفظة إلكترونية (فودافون كاش / InstaPay)',
+          items: []
+        };
+      }
+
+      // Budget / meal suggestion
+      if (text.includes('غداء') || text.includes('وجبة') || text.includes('150') || text.includes('اقتراح')) {
+        const mealItems = [getProduct('s5'), getProduct('v1'), getProduct('v4'), getProduct('v3'), getProduct('s1')].filter(Boolean);
+        const sum = mealItems.reduce((a, p) => a + p.price, 0);
+        return {
+          text: `عملتلك اقتراح ممتاز لوجبة غداء بسيطة وحلوة بحوالي ${sum} ج.م وكلها موجودة دلوقتي وتقدر تضيفها بضغطة واحدة:`,
+          items: mealItems
+        };
+      }
+
+      // Check catalog matches by keyword or name
+      const matched = [];
+      const seen = new Set();
+      const sourceText = text + ' ' + (imageName || '').toLowerCase();
+      PRODUCTS.forEach(p => {
+        const hit = p.keywords.some(k => sourceText.includes(k.toLowerCase())) || sourceText.includes(p.name.toLowerCase());
+        if (hit && !seen.has(p.id)) {
+          seen.add(p.id);
+          matched.push(p);
+        }
+      });
+
+      if (matched.length > 0) {
+        const avail = matched.filter(p => p.status === 'available').length;
+        const unavail = matched.filter(p => p.status === 'unavailable').length;
+        const soon = matched.filter(p => p.status === 'coming_soon').length;
+        const parts = [];
+        if (avail) parts.push(`${avail} موجود`);
+        if (unavail) parts.push(`${unavail} مش موجود حالياً`);
+        if (soon) parts.push(`${soon} لسه هيتضاف قريب`);
+
+        return {
+          text: (hasImage ? 'فحصت الصورة والرسالة بتاعتك! ' : 'تمام، فحصت لك المخزن! ') + `النتيجة: (${parts.join(' • ')}). شوف التفاصيل تحت:`,
+          items: matched
+        };
+      }
+
+      // Image uploaded with no specific keyword
+      if (hasImage) {
+        return {
+          text: 'استلمت الصورة بوضوح! 📸\nتقدر تقولي الصنف اللي فيها إيه بالظبط (مثال: طماطم، أفوكادو، فراولة، لبن، رز...) وأنا هأكدلك فوراً هو موجود ولا مش موجود ولا لسه هيتضاف قريب. ودول عينة سريعة لحالة بعض الأصناف:',
+          items: [getProduct('v1'), getProduct('o1'), getProduct('c1')].filter(Boolean)
+        };
+      }
+
+      // General fallback
+      return {
+        text: 'أنا هنا أساعدك في أي حاجة! اسألني مثلاً:\n• «موجود طماطم ولبن؟» (أصناف متاحة)\n• «في أفوكادو أو زيت زيتون؟» (غير متوفرة حالياً مع بدائل)\n• «في فراولة أو لحمة؟» (لسه هتتضاف قريب)\nأو اضغط على زر الصورة 📷 عشان ترفع صورة المنتج أو ورقة الطلبات.',
+        items: []
+      };
+    }
+
+    function renderAiItemCard(p) {
+      if (p.status === 'available') {
+        const deptName = p.dept === 'veg' ? 'قسم الخضار' : 'السوبر ماركت';
+        return `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl shrink-0">${p.icon}</span>
+              <div class="min-w-0">
+                <span class="inline-block text-[10px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">✓ موجود الآن</span>
+                <div class="font-extrabold text-sm text-slate-900 truncate mt-0.5">${p.name}</div>
+                <div class="text-xs font-bold text-emerald-800">${p.price} ج.م / ${p.unit} • ${deptName}</div>
+              </div>
+            </div>
+            <button type="button" data-add="${p.id}" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3 py-2 rounded-xl shadow-sm transition">
+              + للسلة
+            </button>
+          </div>
+        `;
+      }
+
+      if (p.status === 'unavailable') {
+        const alt = p.altId ? getProduct(p.altId) : null;
+        const isNotified = state.notified.has(p.id);
+        return `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-2xl shrink-0">${p.icon}</span>
+                <div class="min-w-0">
+                  <span class="inline-block text-[10px] font-black bg-rose-600 text-white px-2 py-0.5 rounded-full">✕ مش موجود حالياً</span>
+                  <div class="font-extrabold text-sm text-slate-900 truncate mt-0.5">${p.name}</div>
+                  <div class="text-xs font-semibold text-rose-800">خلص مؤقتاً من المخزن</div>
+                </div>
+              </div>
+              <button type="button" data-notify="${p.id}" class="shrink-0 text-xs font-extrabold px-3 py-2 rounded-xl transition ${isNotified ? 'bg-slate-800 text-white' : 'bg-white border border-rose-300 text-rose-700 hover:bg-rose-100'}">
+                ${isNotified ? '✓ هنبلغك' : 'بلّغني'}
+              </button>
+            </div>
+            ${alt ? `
+              <div class="bg-white rounded-xl p-2 flex items-center justify-between gap-2 border border-rose-100">
+                <div class="text-xs font-bold text-slate-700">البديل المتاح: <span class="text-slate-900 font-extrabold">${alt.icon} ${alt.name}</span> (${alt.price} ج.م)</div>
+                <button type="button" data-add="${alt.id}" class="shrink-0 bg-brand-600 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg">أضف البديل</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // coming_soon
+      const isNotified = state.notified.has(p.id);
+      return `
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-2xl shrink-0">${p.icon}</span>
+            <div class="min-w-0">
+              <span class="inline-block text-[10px] font-black bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full">⏳ لسه هيتضاف قريب</span>
+              <div class="font-extrabold text-sm text-slate-900 truncate mt-0.5">${p.name}</div>
+              <div class="text-xs font-bold text-amber-800">موعد التوفر المتوقع: ${p.eta}</div>
+            </div>
+          </div>
+          <button type="button" data-notify="${p.id}" class="shrink-0 text-xs font-extrabold px-3 py-2 rounded-xl transition ${isNotified ? 'bg-slate-800 text-white' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'}">
+            ${isNotified ? '✓ تم التفعيل' : 'فكّرني'}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderChat() {
+      const box = document.getElementById('aiMessages');
+      box.innerHTML = state.chatMessages.map(m => {
+        if (m.role === 'user') {
+          return `
+            <div class="flex justify-start">
+              <div class="bg-brand-600 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[85%] shadow-sm space-y-2">
+                ${m.image ? `<img src="${m.image}" alt="صورة مرسلة" class="rounded-xl max-h-44 w-auto object-cover border border-white/20" />` : ''}
+                ${m.text ? `<p class="senior-text-lg text-sm font-semibold whitespace-pre-line">${escapeHtml(m.text)}</p>` : ''}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex justify-end">
+            <div class="bg-white border border-slate-200 text-slate-900 rounded-2xl rounded-tl-sm p-3.5 max-w-[92%] sm:max-w-[82%] shadow-sm space-y-2.5">
+              <p class="senior-text-lg text-sm font-semibold leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</p>
+              ${m.items && m.items.length ? `<div class="space-y-2 pt-1">${m.items.map(renderAiItemCard).join('')}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+      refreshIcons();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    function sendAiMessage(textOverride) {
+      const input = document.getElementById('aiInput');
+      const text = (textOverride !== undefined ? textOverride : input.value).trim();
+      const img = state.attachedImage;
+      if (!text && !img) return;
+
+      state.chatMessages.push({
+        role: 'user',
+        text: text || 'ممكن تفحص الصورة دي؟',
+        image: img ? img.dataUrl : null
+      });
+
+      const reply = analyzeUserMessage(text, Boolean(img), img ? img.name : '');
+      state.chatMessages.push({
+        role: 'ai',
+        text: reply.text,
+        items: reply.items
+      });
+
+      if (textOverride === undefined) input.value = '';
+      clearAttachedImage();
+      renderChat();
+    }
+
+    function clearAttachedImage() {
+      state.attachedImage = null;
+      document.getElementById('aiImagePreviewBar').classList.add('hidden');
+      document.getElementById('aiFileInput').value = '';
+    }
+
+    function updateAllViews() {
+      updateBadges();
+      renderHomePopular();
+      renderFastView();
+      renderDeptView('veg');
+      renderDeptView('super');
+      if (state.view === 'cart') renderCart();
+      if (state.view === 'ai') renderChat();
+      refreshIcons();
+    }
+
+    // ==================== EVENT DELEGATION ====================
+    document.addEventListener('click', e => {
+      const fastDept = e.target.closest('[data-fast-list-dept]');
+      if (fastDept) { state.fastListDept = fastDept.dataset.fastListDept; state.fastListSubcat = 'الكل'; renderCustomFastLists(); return; }
+      const fastSubcat = e.target.closest('[data-fast-list-subcat]');
+      if (fastSubcat) { state.fastListSubcat = fastSubcat.dataset.fastListSubcat; renderCustomFastLists(); return; }
+      const fastSelect = e.target.closest('[data-fast-list-select]');
+      if (fastSelect) { state.activeFastListId = fastSelect.dataset.fastListSelect; renderCustomFastLists(); return; }
+      const fastDelete = e.target.closest('[data-fast-list-delete]');
+      if (fastDelete && window.confirm('تحذف القائمة دي؟')) {
+        state.fastLists = state.fastLists.filter(list => list.id !== fastDelete.dataset.fastListDelete);
+        state.activeFastListId = state.fastLists[0]?.id || null; persistFastLists(); renderCustomFastLists(); return;
+      }
+      const fastRemove = e.target.closest('[data-fast-list-remove]');
+      if (fastRemove) {
+        const list = state.fastLists.find(x => x.id === state.activeFastListId);
+        if (list) { list.itemIds = list.itemIds.filter(id => id !== fastRemove.dataset.fastListRemove); persistFastLists(); renderCustomFastLists(); }
+        return;
+      }      const fastAdd = e.target.closest('[data-fast-list-add]');
+      if (fastAdd) {
+        const list = state.fastLists.find(x => x.id === state.activeFastListId);
+        if (list && !list.itemIds.includes(fastAdd.dataset.fastListAdd)) { list.itemIds.push(fastAdd.dataset.fastListAdd); persistFastLists(); renderCustomFastLists(); }
+        return;
+      }      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        navigate(navBtn.dataset.nav);
+        return;
+      }
+
+      const addBtn = e.target.closest('[data-add]');
+      if (addBtn) {
+        const card = addBtn.closest('article');
+        const amount = Number(card?.querySelector('[data-product-qty]')?.value || 1);
+        addToCart(addBtn.dataset.add, amount);
+        return;
+      }
+
+      const plusBtn = e.target.closest('[data-qty-plus]');
+      if (plusBtn) {
+        changeQty(plusBtn.dataset.qtyPlus, 1);
+        return;
+      }
+
+      const minusBtn = e.target.closest('[data-qty-minus]');
+      if (minusBtn) {
+        changeQty(minusBtn.dataset.qtyMinus, -1);
+        return;
+      }
+
+      const notifyBtn = e.target.closest('[data-notify]');
+      if (notifyBtn) {
+        const id = notifyBtn.dataset.notify;
+        state.notified.add(id);
+        renderChat();
+        showToast('تمام، هنبلغك أول ما يتوفر ✓');
+        return;
+      }
+
+      const subBtn = e.target.closest('[data-subcat-dept]');
+      if (subBtn) {
+        if (subBtn.dataset.subcatDept === 'veg') state.vegSubcat = subBtn.dataset.subcat;
+        else state.superSubcat = subBtn.dataset.subcat;
+        renderDeptView(subBtn.dataset.subcatDept);
+        refreshIcons();
+        return;
+      }
+
+      const bundleBtn = e.target.closest('[data-add-bundle]');
+      if (bundleBtn) {
+        const b = FAST_BUNDLES.find(x => x.id === bundleBtn.dataset.addBundle);
+        if (b) {
+          b.itemIds.forEach(id => {
+            const p = getProduct(id);
+            if (p && p.status === 'available') state.cart[id] = (state.cart[id] || 0) + 1;
+          });
+          persistCart();
+          updateAllViews();
+          showToast('تمت إضافة ' + b.title + ' كاملة للسلة ⚡');
+        }
+        return;
+      }
+
+      const demoPhotoBtn = e.target.closest('[data-demo-photo]');
+      if (demoPhotoBtn) {
+        const itemLabel = demoPhotoBtn.dataset.demoPhoto;
+        const p = PRODUCTS.find(x => x.name.includes(itemLabel) || x.keywords.includes(itemLabel));
+        const icon = p ? p.icon : '📦';
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" rx="20" fill="#f1f5f9"/><text x="120" y="92" font-size="68" text-anchor="middle">${icon}</text><text x="120" y="138" font-family="sans-serif" font-weight="bold" font-size="16" fill="#334155" text-anchor="middle">${itemLabel}</text></svg>`;
+        const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        state.attachedImage = { dataUrl, name: itemLabel + '.png' };
+        document.getElementById('aiImageThumb').src = dataUrl;
+        document.getElementById('aiImageName').textContent = 'صورة منتج: ' + itemLabel;
+        document.getElementById('aiImagePreviewBar').classList.remove('hidden');
+        sendAiMessage('الصورة دي لـ ' + itemLabel + ' — موجود عندكم ولا لأ؟');
+        return;
+      }
+
+      const aiChip = e.target.closest('[data-ai-prompt]');
+      if (aiChip) {
+        sendAiMessage(aiChip.dataset.aiPrompt);
+        return;
+      }
+
+      const askAiBtn = e.target.closest('[data-ask-ai]');
+      if (askAiBtn) {
+        const q = decodeURIComponent(askAiBtn.dataset.askAi);
+        navigate('ai');
+        sendAiMessage('موجود ' + q + '؟');
+      }
+    });
+
+    document.getElementById('fastListCreateForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('fastListName');
+      const name = input.value.trim();
+      if (!name) return;
+      const list = { id: 'fl-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, itemIds: [] };
+      state.fastLists.push(list);
+      state.activeFastListId = list.id;
+
+      persistFastLists();
+      renderCustomFastLists();
+      input.value = '';
+      showToast('اتعملت قائمة ' + name + ' ✓');
+    });
+
+    document.addEventListener('change', e => {
+      const input = e.target.closest('[data-cart-qty]');
+      if (!input) return;
+      const id = input.dataset.cartQty;
+      if (!setCartQty(id, input.value)) {
+        input.value = state.cart[id] || 1;
+        const p = getProduct(id);
+        showToast(p && p.unit === 'كيلو' ? 'اكتب وزن صحيح أكبر من صفر' : 'اكتب عدد صحيح أكبر من صفر');
+      }
+    });
+
+    // Search inputs
+    document.getElementById('vegSearch').addEventListener('input', e => {
+      state.vegQuery = e.target.value;
+      renderDeptView('veg');
+      refreshIcons();
+    });
+    document.getElementById('superSearch').addEventListener('input', e => {
+      state.superQuery = e.target.value;
+      renderDeptView('super');
+      refreshIcons();
+    });
+
+    // Play banner & Install Modal
+    document.getElementById('dismissPlayBanner').addEventListener('click', () => {
+      document.getElementById('playBanner').classList.add('hidden');
+    });
+    document.getElementById('openInstallBtn').addEventListener('click', () => {
+      document.getElementById('installModal').classList.remove('hidden');
+      refreshIcons();
+    });
+    document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
+      document.getElementById('installModal').classList.add('hidden');
+    });
+    document.getElementById('okInstallModalBtn').addEventListener('click', () => {
+      document.getElementById('installModal').classList.add('hidden');
+    });
+
+    // AI Chat attachments & submit
+    document.getElementById('aiAttachBtn').addEventListener('click', () => {
+      document.getElementById('aiFileInput').click();
+    });
+    document.getElementById('homeQuickAiPhoto').addEventListener('click', () => {
+      navigate('ai');
+      document.getElementById('aiFileInput').click();
+    });
+    document.getElementById('aiFileInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.attachedImage = { dataUrl: ev.target.result, name: file.name };
+        document.getElementById('aiImageThumb').src = ev.target.result;
+        document.getElementById('aiImageName').textContent = file.name;
+        document.getElementById('aiImagePreviewBar').classList.remove('hidden');
+        refreshIcons();
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('removeAiImageBtn').addEventListener('click', clearAttachedImage);
+    document.getElementById('aiForm').addEventListener('submit', e => {
+      e.preventDefault();
+      sendAiMessage();
+    });
+    document.getElementById('clearChatBtn').addEventListener('click', () => {
+      state.chatMessages = [state.chatMessages[0]];
+      clearAttachedImage();
+      renderChat();
+      showToast('تم بدء محادثة جديدة');
+    });
+
+    // Payment method switcher
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const val = radio.value;
+        document.querySelectorAll('.payment-option').forEach(lbl => {
+          const active = lbl.dataset.pay === val;
+          lbl.classList.toggle('border-brand-600', active);
+          lbl.classList.toggle('bg-brand-50/50', active);
+          lbl.classList.toggle('border-slate-200', !active);
+        });
+        document.getElementById('cardDetailsBox').classList.toggle('hidden', val !== 'card');
+        document.getElementById('walletDetailsBox').classList.toggle('hidden', val !== 'wallet');
+      });
+    });
+
+    // Clear cart
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      state.cart = {};
+      persistCart();
+      updateAllViews();
+      showToast('تم تفريغ السلة');
+    });
+
+    // Checkout submit
+    document.getElementById('checkoutForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const { count, total } = getCartStats();
+      if (count === 0) return;
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      const payVal = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const payNames = {
+        cash: 'الدفع عند الاستلام (كاش)',
+        card: 'فيزا / ماستركارد',
+        wallet: 'محفظة إلكترونية / إنستاباي'
+      };
+      const orderNum = 'OS-' + Math.floor(10000 + Math.random() * 90000);
+
+      document.getElementById('orderModalDetails').innerHTML = `
+        <div><strong>رقم الطلب:</strong> ${orderNum}</div>
+        <div><strong>الاسم:</strong> ${escapeHtml(name)}</div>
+        <div><strong>الموبايل:</strong> <span dir="ltr">${escapeHtml(phone)}</span></div>
+        <div><strong>العنوان:</strong> ${escapeHtml(address)}</div>
+        ${notes ? `<div><strong>ملاحظات:</strong> ${escapeHtml(notes)}</div>` : ''}
+        <div><strong>طريقة الدفع:</strong> ${payNames[payVal]}</div>
+        <div class="pt-1.5 border-t border-slate-200 font-black text-brand-700">الإجمالي: ${total} ج.م</div>
+      `;
+
+      state.cart = {};
+      persistCart();
+      updateAllViews();
+      document.getElementById('orderModal').classList.remove('hidden');
+      refreshIcons();
+    });
+
+    document.getElementById('closeOrderModalBtn').addEventListener('click', () => {
+      document.getElementById('orderModal').classList.add('hidden');
+      navigate('home');
+    });
+
+    // Init
+    updateAllViews();
+    navigate('home');
+  </script>
+</body>
+</html>
